@@ -1,0 +1,85 @@
+{
+  "strategy": "quick_wins",
+  "generated_on": "2026-04-29",
+  "settings": {
+    "cadence_days": 2,
+    "monthly_budget": 200.0,
+    "max_new_positions": 3,
+    "min_hold_days": 5,
+    "score_threshold": 72
+  },
+  "watchlist": [
+    "NVDA",
+    "MSFT",
+    "EQQQ.L",
+    "XDWT.L",
+    "IONQ"
+  ],
+  "score_rows": [
+    {
+      "ticker": "NVDA",
+      "last_close": 209.25,
+      "technical_score": 90,
+      "momentum_score": 90,
+      "risk_score": 70,
+      "conviction": 85,
+      "action": "Buy",
+      "entry_zone": "193.03 - 196.93",
+      "invalidation": "< 194.6",
+      "size_pct": 21,
+      "notes": "Tech=90, Mom=90, Risk=70; RSI14=65.4, 30d=15.0%, Vol20=28.5%"
+    },
+    {
+      "ticker": "EQQQ.L",
+      "last_close": 49208.0,
+      "technical_score": 80,
+      "momentum_score": 90,
+      "risk_score": 70,
+      "conviction": 81,
+      "action": "Buy",
+      "entry_zone": "46348.04 - 47284.36",
+      "invalidation": "< 45763.44",
+      "size_pct": 20,
+      "notes": "Tech=80, Mom=90, Risk=70; RSI14=73.1, 30d=8.7%, Vol20=13.9%"
+    },
+    {
+      "ticker": "XDWT.L",
+      "last_close": 125.49,
+      "technical_score": 80,
+      "momentum_score": 90,
+      "risk_score": 70,
+      "conviction": 81,
+      "action": "Buy",
+      "entry_zone": "117.08 - 119.44",
+      "invalidation": "< 116.71",
+      "size_pct": 20,
+      "notes": "Tech=80, Mom=90, Risk=70; RSI14=70.3, 30d=12.6%, Vol20=24.5%"
+    },
+    {
+      "ticker": "MSFT",
+      "last_close": 424.46,
+      "technical_score": 90,
+      "momentum_score": 90,
+      "risk_score": 45,
+      "conviction": 79,
+      "action": "Add",
+      "entry_zone": "397.59 - 405.62",
+      "invalidation": "< 394.75",
+      "size_pct": 19,
+      "notes": "Tech=90, Mom=90, Risk=45; RSI14=61.8, 30d=6.3%, Vol20=29.9%"
+    },
+    {
+      "ticker": "IONQ",
+      "last_close": 42.11,
+      "technical_score": 90,
+      "momentum_score": 65,
+      "risk_score": 15,
+      "conviction": 62,
+      "action": "Hold",
+      "entry_zone": "37.5 - 38.26",
+      "invalidation": "< 39.16",
+      "size_pct": 10,
+      "notes": "Tech=90, Mom=65, Risk=15; RSI14=57.9, 30d=26.4%, Vol20=114.2%"
+    }
+  ]
+}

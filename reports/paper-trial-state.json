@@ -1,0 +1,155 @@
+{
+  "trial_id": "trial-2026-07-03",
+  "started_on": "2026-07-03",
+  "ends_on": "2026-07-23",
+  "budget_eur": 20.0,
+  "benchmark": "CSPX.L",
+  "hold_days": 20,
+  "rebalance_days": 5,
+  "last_rebalance_on": "2026-07-03",
+  "positions": [
+    {
+      "ticker": "ABBV",
+      "entry_date": "2026-07-03",
+      "entry_price": 261.07000732421875,
+      "stop_price": 242.7951,
+      "hold_until": "2026-07-23",
+      "notional_eur": 20.0,
+      "shares": 0.0766,
+      "rationale": "ABBV: conviction 77; tech 80 / mom 90 / risk 55; news theme Healthcare & pharma. Rank #1 with conviction 77 (\u2265 72); among top 3 eligible names this cycle.",
+      "pick_note": {
+        "ticker": "ABBV",
+        "rank": 1,
+        "conviction": 77,
+        "selected": true,
+        "summary": "ABBV: conviction 77; tech 80 / mom 90 / risk 55; news theme Healthcare & pharma. Rank #1 with conviction 77 (\u2265 72); among top 3 eligible names this cycle.",
+        "why": "Rank #1 with conviction 77 (\u2265 72); among top 3 eligible names this cycle.",
+        "agents": {
+          "technical": {
+            "score": 80,
+            "notes": [
+              "Price above 20-day MA",
+              "20-day MA above 50-day MA (uptrend structure)",
+              "RSI 77 \u2014 overbought (caution)"
+            ]
+          },
+          "momentum": {
+            "score": 90,
+            "notes": [
+              "10-day return +18.0%",
+              "30-day return +22.1%",
+              "Strong 30-day momentum"
+            ]
+          },
+          "risk": {
+            "score": 55,
+            "notes": [
+              "20-day annualized vol 37%",
+              "Drawdown from peak +0.0%",
+              "Elevated volatility \u2014 moderate penalty"
+            ]
+          }
+        },
+        "news": {
+          "theme": "Healthcare & pharma",
+          "headline_count": 12,
+          "keyword_hits": 8,
+          "sentiment_score": 10,
+          "composite_score": 62.0,
+          "sample_headlines": [
+            "Top Research Reports for Applied Materials, Mastercard & AbbVie",
+            "Sector Update: Healthcare Stocks Gain Late Afternoon"
+          ]
+        }
+      }
+    }
+  ],
+  "closed_trades": [],
+  "cash_eur": 0.0,
+  "cycles": [
+    {
+      "date": "2026-07-03",
+      "picks": [
+        "ABBV"
+      ],
+      "opened": [
+        "ABBV"
+      ],
+      "scores": [
+        {
+          "ticker": "ABBV",
+          "conviction": 77,
+          "last_close": 261.07,
+          "stop": 242.7951,
+          "technical": 80,
+          "momentum": 90,
+          "risk": 55
+        },
+        {
+          "ticker": "AMD",
+          "conviction": 70,
+          "last_close": 517.82,
+          "stop": 481.5726,
+          "technical": 90,
+          "momentum": 75,
+          "risk": 30
+        },
+        {
+          "ticker": "MRNA",
+          "conviction": 67,
+          "last_close": 79.76,
+          "stop": 74.1768,
+          "technical": 80,
+          "momentum": 90,
+          "risk": 15
+        },
+        {
+          "ticker": "QBTS",
+          "conviction": 52,
+          "last_close": 22.53,
+          "stop": 20.9529,
+          "technical": 55,
+          "momentum": 75,
+          "risk": 15
+        },
+        {
+          "ticker": "PLTR",
+          "conviction": 43,
+          "last_close": 129.3,
+          "stop": 120.249,
+          "technical": 55,
+          "momentum": 50,
+          "risk": 15
+        },
+        {
+          "ticker": "IONQ",
+          "conviction": 40,
+          "last_close": 49.12,
+          "stop": 45.6816,
+          "technical": 55,
+          "momentum": 40,
+          "risk": 15
+        },
+        {
+          "ticker": "ENPH",
+          "conviction": 33,
+          "last_close": 43.07,
+          "stop": 40.0551,
+          "technical": 55,
+          "momentum": 20,
+          "risk": 15
+        },
+        {
+          "ticker": "CEG",
+          "conviction": 26,
+          "last_close": 239.25,
+          "stop": 222.5025,
+          "technical": 30,
+          "momentum": 20,
+          "risk": 30
+        }
+      ]
+    }
+  ],
+  "journal": []
+}

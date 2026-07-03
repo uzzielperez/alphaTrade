@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "swing-trader-ibkr": {
+      "command": "/Users/uzzielperez/Desktop/swing-trader-ibkr/.venv/bin/swing-ibkr-mcp",
+      "args": []
+    }
+  }
+}

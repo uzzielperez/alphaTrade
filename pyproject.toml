@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swing-trader-ibkr"
+version = "0.1.0"
+description = "Swing trading research + IBKR paper trading bridge"
+requires-python = ">=3.10"
+dependencies = [
+    "ib-insync>=0.9.86",
+    "mcp>=1.9.0",
+    "pandas>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "yfinance>=0.2.63",
+]
+
+[project.scripts]
+swing-ibkr = "swing_trader_ibkr.cli:main"
+swing-ibkr-mcp = "swing_trader_ibkr.mcp_server:main"
+swing-ibkr-gen-quick-wins = "swing_trader_ibkr.gen_quick_wins_site:main"
+swing-ibkr-gen-autoresearch = "swing_trader_ibkr.gen_autoresearch_site:main"
+swing-ibkr-gen-paper-trial = "swing_trader_ibkr.gen_paper_trial_site:main"
+swing-ibkr-pipeline = "swing_trader_ibkr.pipeline:main"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]

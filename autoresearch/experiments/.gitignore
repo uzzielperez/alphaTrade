@@ -1,0 +1,3 @@
+# Autoresearch experiment artifacts (champion.json and log.jsonl are tracked; per-run JSON optional)
+cache/
+experiment_*.json

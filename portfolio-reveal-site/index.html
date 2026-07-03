@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Growth Lab</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-background-gradient="radial-gradient(circle at 15% 20%, #1f3b73 0%, #0b0e1b 40%, #05070f 100%)">
+        <h1 class="hero-title">Portfolio Growth Lab</h1>
+        <p class="hero-subtitle">Animated projections for your EUR 200/month strategy</p>
+        <div class="chip-row">
+          <span class="chip chip--accent">DCA 70/20/10</span>
+          <span class="chip">Long-term ETFs</span>
+          <span class="chip">AI + Quantum</span>
+          <span class="chip">News-driven sleeve</span>
+          <span class="chip">Mixed stocks</span>
+          <span class="chip">Quick wins</span>
+          <span class="chip">Autoresearch lab</span>
+          <span class="chip">Paper trial</span>
+          <span class="chip">Cushioned quick wins</span>
+        </div>
+      </section>
+
+      <section id="dcaPlanSlide" class="scroll-slide">
+        <h2>My DCA Strategy: 70 / 20 / 10</h2>
+        <p class="compare-intro">
+          Every month the contribution is split the same way, no matter what the market does.
+          <strong>Goal: alpha above the S&amp;P 500</strong> — the core tracks the market; the satellites and
+          opportunistic sleeve are there to beat it.
+        </p>
+        <div class="dca-tiers">
+          <div class="dca-tier dca-tier--core">
+            <div class="dca-tier-head"><span class="dca-pct">70%</span><h4>Core — VWCE / VUAA</h4></div>
+            <p class="dca-tier-amount" id="dcaCoreAmount">€140 / month</p>
+            <p class="dca-tier-body">
+              All-world (VWCE) + S&amp;P 500 (VUAA) accumulating ETFs. Pure buy-and-hold DCA: fixed day,
+              no timing, never sold to fund the other sleeves. This is the ballast — it roughly matches the
+              benchmark by construction.
+            </p>
+          </div>
+          <div class="dca-tier dca-tier--satellite">
+            <div class="dca-tier-head"><span class="dca-pct">20%</span><h4>Satellites — IONQ + Quantum</h4></div>
+            <p class="dca-tier-amount" id="dcaSatelliteAmount">€40 / month</p>
+            <p class="dca-tier-body">
+              High-conviction quantum-computing bets (IONQ plus one other quantum name). DCA'd like the core
+              but capped: if one name balloons past ~10% of the portfolio, trim back into the core. This sleeve
+              is the main engine for alpha over the S&amp;P 500 — and the main source of drawdowns.
+            </p>
+          </div>
+          <div class="dca-tier dca-tier--opportunistic">
+            <div class="dca-tier-head"><span class="dca-pct">10%</span><h4>Opportunistic</h4></div>
+            <p class="dca-tier-amount" id="dcaOpportunisticAmount">€20 / month</p>
+            <p class="dca-tier-body">
+              Deployed only when autoresearch / Quick Wins flags a setup (conviction ≥ threshold).
+              <strong>Which stock?</strong> The highest-scoring names from your tactical watchlist
+              (NVDA, IONQ, XDWT, etc.) — not VWCE/VUAA. Hold ~4 weeks per cycle or exit on 7% stop.
+              No setup → cash rolls to next month.
+            </p>
+          </div>
+        </div>
+        <div class="dca-alpha-box">
+          <h4>The alpha target</h4>
+          <p id="dcaAlphaLine">
+            Benchmark: S&amp;P 500 at the deck's 8%/yr assumption. The blended plan assumes ≈11%/yr expected,
+            i.e. <strong>+3%/yr of alpha</strong> — carried entirely by the 30% outside the core.
+          </p>
+          <p id="dcaAlphaProjection" class="dca-alpha-projection"></p>
+          <p class="footnote" style="margin-top:0.5rem;">
+            Check quarterly: portfolio total return vs CSPX/VUAA. If the satellites trail the index for 12+ months,
+            shift weight back toward the 70% core. Assumed returns are illustrative, not forecasts.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Choose a Portfolio Style</h2>
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+        <p class="footnote">Use left/right arrows to continue. Change assumptions anytime. <strong>Double-click</strong> a card to jump to <strong>Portfolio Mix</strong> (pie).</p>
+      </section>
+
+      <section>
+        <h2>Projection Controls</h2>
+        <div class="control-panel">
+          <label>Initial Capital (€): <span id="initialCapitalValue">200</span></label>
+          <input id="initialCapital" type="range" min="50" max="5000" step="50" value="200" />
+
+          <label>Monthly Contribution (€): <span id="monthlyValue">200</span></label>
+          <input id="monthlyContribution" type="range" min="50" max="2000" step="10" value="200" />
+
+          <label>Years: <span id="yearsValue">10</span></label>
+          <input id="years" type="range" min="1" max="30" step="1" value="10" />
+
+          <label style="margin-top: 0.8rem;">
+            <input id="compareAll" type="checkbox" />
+            Overlay all strategies on Growth Curves (same slide)
+          </label>
+        </div>
+        <div class="metric-row">
+          <div class="metric-card">
+            <h4>Expected Value</h4>
+            <p id="expectedValue">€0</p>
+          </div>
+          <div class="metric-card">
+            <h4>Best Case</h4>
+            <p id="bestValue">€0</p>
+          </div>
+          <div class="metric-card">
+            <h4>Stress Case</h4>
+            <p id="stressValue">€0</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Growth Curves</h2>
+        <canvas id="growthChart" width="900" height="430"></canvas>
+        <p class="footnote">Expected vs upside/downside envelope by selected strategy — or check “overlay all” above.</p>
+      </section>
+
+      <section id="compareSlide" class="scroll-slide">
+        <h2>Compare All Strategies</h2>
+        <p class="compare-intro">Every line uses the <strong>expected</strong> return assumption for that strategy
+          <button type="button" class="hint-q" title="These rates are narrative defaults for the projection UI (e.g. core 8%, quick wins 18% illustrative). They do not come from the Yahoo scorecard.">?</button>.
+          Adjust sliders on the Projection Controls slide.</p>
+        <canvas id="compareChart" width="900" height="400"></canvas>
+        <div id="compareTableWrap" class="compare-table-wrap"></div>
+        <p class="footnote">Next: pick one card on “Choose a Portfolio Style” or use Best Bet for a ranked pick.</p>
+      </section>
+
+      <section class="scroll-slide">
+        <h2>What To Do (Plain English)</h2>
+        <div class="control-panel">
+          <p class="quick-wins-lead" style="margin-bottom:0.5rem;">
+            Selected strategy: <strong id="executionSelected">Follows your selected portfolio card</strong>
+          </p>
+          <p class="quick-wins-lead"><strong>Goal:</strong> <span id="executionObjective"></span></p>
+          <p class="quick-wins-lead"><strong>Why these stocks make sense:</strong> <span id="executionWhy"></span></p>
+          <ul id="executionSteps" class="quick-wins-list"></ul>
+          <p class="footnote" style="margin-top:0.4rem;">
+            Quick Wins and Cushioned Quick Wins use stop/invalidation behavior from the scorecard:
+            if price closes below stop, exit instead of averaging down.
+          </p>
+        </div>
+      </section>
+
+      <section id="quickWinsSlide">
+        <h2>Quick Wins (Short-Term)</h2>
+        <div class="control-panel quick-wins-panel">
+          <p class="quick-wins-lead">
+            Momentum and catalyst-driven sleeve: <strong>4–12 week</strong> horizon, higher turnover and volatility than core ETFs.
+            <strong>Tickers are yours:</strong> the table below only scores symbols from <strong>your watchlist</strong> in <code>data/quick-wins.json</code> (set when you run the generator). It does not pick random stocks.
+            Live scores use the same engine as MCP <code>build_quick_wins_context</code> — regenerate before deploy.
+          </p>
+          <p id="quickWinsMeta" class="quick-wins-meta"></p>
+          <div id="quickWinsScorecard" class="quick-wins-scorecard"></div>
+          <ul class="quick-wins-list">
+            <li>Favor liquid names (large-cap tech + tactical ETFs)</li>
+            <li>Tighter stops; take profits into strength</li>
+            <li>Refresh data: <code>swing-ibkr-gen-quick-wins</code> from the repo (writes <code>data/quick-wins.json</code>)</li>
+          </ul>
+          <p id="quickWinsProjection" class="quick-wins-projection"></p>
+        </div>
+      </section>
+
+      <section id="autoresearchSlide" class="scroll-slide">
+        <h2>Autoresearch Lab</h2>
+        <p class="compare-intro">
+          Backtest of the <strong>10% opportunistic sleeve</strong> from your DCA 70/20/10 plan.
+          Rules live in <code>autoresearch/strategy.py</code>; charts below score those rules vs
+          <span id="arBenchmarkLabel">CSPX.L</span>. Regenerate: <code>swing-ibkr-gen-autoresearch</code>.
+        </p>
+        <div id="arStrategyDef" class="ar-strategy-def"></div>
+        <p id="arMeta" class="quick-wins-meta"></p>
+        <div class="ar-metrics" id="arMetrics"></div>
+        <div class="ar-charts">
+          <div class="ar-chart-block">
+            <h4>Equity curve (indexed)</h4>
+            <canvas id="arEquityChart" height="220"></canvas>
+          </div>
+          <div class="ar-chart-block">
+            <h4>Excess return per period</h4>
+            <canvas id="arExcessChart" height="200"></canvas>
+          </div>
+          <div class="ar-chart-block">
+            <h4>Strategy drawdown</h4>
+            <canvas id="arDrawdownChart" height="160"></canvas>
+          </div>
+        </div>
+        <div id="arPeriodTable" class="ar-period-table"></div>
+        <div id="arExperimentLog" class="ar-experiment-log"></div>
+        <p class="footnote">
+          Primary metric: <code>risk_adjusted_alpha</code> = alpha − 0.35×|max drawdown|. Higher is better.
+          Simplified Yahoo backtest — for comparing rule changes, not a live P&amp;L forecast.
+        </p>
+      </section>
+
+      <section id="paperTrialSlide" class="scroll-slide">
+        <h2>Paper Trial Journal</h2>
+        <p class="compare-intro">
+          Forward test of the <strong>10% opportunistic sleeve</strong> — virtual executions with
+          conviction notes and news context. Regenerate: <code>swing-ibkr-gen-paper-trial</code>.
+        </p>
+        <p id="ptMeta" class="quick-wins-meta"></p>
+        <div class="ar-metrics" id="ptMetrics"></div>
+        <div id="ptOpenPositions" class="pt-open-positions"></div>
+        <div id="ptExecutions" class="pt-executions"></div>
+        <div id="ptClosedTrades" class="pt-closed-trades"></div>
+        <p class="footnote">
+          Paper trial state: <code>reports/paper-trial-state.json</code>. Advance with
+          <code>swing-ibkr paper-trial run</code>; mirror on Alpaca with
+          <code>swing-ibkr alpaca execute --budget 20</code>.
+        </p>
+      </section>
+
+      <section id="quickWinsBookSlide" class="book-chapter-section">
+        <h2 class="book-chapter-h2">How Quick Wins Works</h2>
+        <p class="book-chapter-sub">A short chapter on what the system actually does — and what it does not guess.</p>
+        <div class="book-scroll">
+          <h3 class="book-h3">1. It does not pick tickers out of thin air</h3>
+          <p class="book-p">
+            The engine only <em>scores symbols you put on the watchlist</em> (comma-separated list when you run the generator or MCP).
+            It does not scan the market, read filings, or rank “the best stocks in the world.”
+            <button type="button" class="hint-q" title="Default generator list: NVDA, MSFT, EQQQ.L, XDWT.L,IONQ — change with --watchlist.">?</button>
+            If a symbol has no usable Yahoo Finance history, it disappears from the scorecard until data exists.
+          </p>
+
+          <h3 class="book-h3">2. Price data and eligibility</h3>
+          <p class="book-p">
+            For each ticker it downloads roughly half a year of daily OHLCV via Yahoo.
+            A name must have <strong>at least 60 trading days</strong> of bars to be scored at all; shorter histories are skipped.
+            <button type="button" class="hint-q" title="Implemented in run_research_agents: len(df) &lt; 60 → skip.">?</button>
+          </p>
+
+          <h3 class="book-h3">3. Three “agents,” one number: conviction</h3>
+          <p class="book-p">
+            <strong>Technical agent</strong> looks at the last price versus a 20-day and 50-day average, and at RSI(14).
+            Price above the 20-day and the 20 above the 50 adds points; RSI deeply oversold adds a bit, extreme overbought subtracts.
+            <button type="button" class="hint-q" title="Starts at 50; ±20 for price vs MA20; ±20 for MA20 vs MA50; +10 if RSI&lt;35, −10 if RSI&gt;70.">?</button>
+          </p>
+          <p class="book-p">
+            <strong>Momentum agent</strong> rewards positive 30-day and 10-day returns and penalizes clear negative drift.
+            <button type="button" class="hint-q" title="30d return &gt;5% +25, &lt;−5% −20; 10d &gt;2% +15, &lt;−2% −10. Base 50.">?</button>
+          </p>
+          <p class="book-p">
+            <strong>Risk agent</strong> starts from a generous baseline then penalizes high annualized volatility (from the last 20 daily returns) and large drawdown from the recent peak.
+            <button type="button" class="hint-q" title="Base 70. Vol annualized &gt;45% −30, &gt;30% −15. Drawdown &lt;−20% −25, &lt;−10% −10.">?</button>
+          </p>
+          <p class="book-p">
+            Those three scores (0–100 each) are blended into a single <strong>conviction</strong> score:
+            40% technical, 35% momentum, 25% risk — then rounded to an integer.
+            <button type="button" class="hint-q" title="conviction = round(0.4×tech + 0.35×mom + 0.25×risk). See _portfolio_manager in research.py.">?</button>
+          </p>
+
+          <h3 class="book-h3">4. From conviction to Buy / Add / Hold / Trim / Exit</h3>
+          <p class="book-p">
+            Quick Wins uses a <strong>score threshold</strong> (default 72) from the memo config.
+            At or above threshold + 8 → “Buy”; at or above threshold → “Add”; softer bands → Hold, Trim, or Exit.
+            <button type="button" class="hint-q" title="Quick Wins MemoConfig: cadence 2d, min_hold 5d, max 3 new positions, threshold 72. Buy if conviction ≥80, Add if ≥72, Hold if ≥52, Trim if ≥35, else Exit.">?</button>
+            That is pure rule arithmetic — not a discretionary story about the company.
+          </p>
+
+          <h3 class="book-h3">5. Entry zone and stop (mechanical)</h3>
+          <p class="book-p">
+            Entry band is built from the minimum of last close and the 20-day average, ±1%.
+            The invalidation line is roughly <strong>7% below last close</strong> (formatted as “&lt; price”).
+            <button type="button" class="hint-q" title="entry_low/high = round(min(close,ma20)×0.99..1.01); stop = round(close×0.93).">?</button>
+            Position size % scales from conviction when action is Buy/Add or Hold — again a formula, not chat advice.
+          </p>
+
+          <h3 class="book-h3">6. How the table is ordered</h3>
+          <p class="book-p">
+            Every surviving ticker gets a row; rows are <strong>sorted by conviction, highest first</strong>.
+            So “who wins” on the scorecard is whoever scored highest under the same rules — not a separate AI vote per row.
+            <button type="button" class="hint-q" title="sorted(results, key=conviction, reverse=True)">?</button>
+          </p>
+
+          <h3 class="book-h3">7. This deck’s charts vs the scorecard</h3>
+          <p class="book-p">
+            The Robinhood-style <strong>growth curves</strong> on other slides use <em>hand-picked annual return assumptions</em> per strategy (core ETF, AI, etc.) to illustrate compounding — they are not outputs of the Yahoo scoring pipeline.
+            Only the Quick Wins <strong>table</strong> is tied to live (or demo-fallback) JSON from the generator.
+            <button type="button" class="hint-q" title="Demo JSON appears when Yahoo returns no rows; regenerate on a machine with network for live scores.">?</button>
+          </p>
+
+          <p class="book-p book-muted">
+            Nothing here is investment advice; it is a transparent description of mechanics so you can judge limits and change the watchlist, thresholds, or code if you disagree with the design.
+          </p>
+        </div>
+        <p class="book-footer-hint">Hover the faint <span class="hint-q hint-q--static">?</span> circles for exact rule reminders.</p>
+      </section>
+
+      <section id="portfolioMixSlide" class="scroll-slide mix-slide">
+        <h2>Portfolio Mix (Current Selection)</h2>
+        <p class="mix-range-hint">
+          Slice amounts show your share of capital if total deployed is between <strong>€100</strong> and <strong>€200</strong>
+          (same percentages scale to any size).
+        </p>
+        <p id="mixQuickWinsNote" class="mix-quick-wins-note" hidden></p>
+        <div class="mix-panel">
+          <div class="mix-chart-wrap">
+            <canvas id="allocationChart"></canvas>
+          </div>
+          <div id="allocationLegend" class="legend"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Best Bet Recommendation</h2>
+        <div class="control-panel">
+          <p id="recommendationTitle" style="font-size: 1rem; color: #31d47a; margin: 0 0 0.6rem 0;">Loading recommendation...</p>
+          <p id="recommendationBody" style="font-size: 0.82rem; color: #cfdaff; margin: 0 0 0.5rem 0;"></p>
+          <p id="recommendationDetails" class="footnote" style="margin-top: 0;"></p>
+        </div>
+      </section>
+
+      <section data-background-gradient="linear-gradient(180deg, #0b1020 0%, #071428 100%)">
+        <h2>Publish to Surge</h2>
+        <pre><code data-trim data-noescape>
+cd /Users/uzzielperez/Desktop/swing-trader-ibkr/portfolio-reveal-site
+./deploy.sh your-growth-lab.surge.sh
+        </code></pre>
+        <p class="footnote">Or from Cursor MCP: tool <code>deploy_portfolio_site</code> (optional domain). Requires <code>npx surge</code> login. First run may prompt for email/password.</p>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

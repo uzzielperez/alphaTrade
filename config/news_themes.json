@@ -1,0 +1,69 @@
+{
+  "lookback_days": 7,
+  "headlines_per_seed": 12,
+  "max_watchlist": 8,
+  "min_per_theme": 1,
+  "themes": {
+    "ai": {
+      "label": "AI & compute",
+      "keywords": [
+        "artificial intelligence",
+        " ai ",
+        "gpu",
+        "datacenter",
+        "llm",
+        "inference",
+        "machine learning",
+        "nvidia",
+        "hyperscaler"
+      ],
+      "seeds": ["NVDA", "MSFT", "GOOGL", "AMD", "PLTR", "SMCI"]
+    },
+    "quantum": {
+      "label": "Quantum computing",
+      "keywords": [
+        "quantum",
+        "qubit",
+        "ionq",
+        "quantinuum",
+        "error correction",
+        "quantum computing"
+      ],
+      "seeds": ["IONQ", "RGTI", "QBTS", "IBM", "GOOGL"]
+    },
+    "healthcare": {
+      "label": "Healthcare & pharma",
+      "keywords": [
+        "fda",
+        "clinical trial",
+        "phase 3",
+        "phase iii",
+        "drug",
+        "pharma",
+        "biotech",
+        "oncology",
+        "vaccine",
+        "healthcare",
+        "study",
+        "approval"
+      ],
+      "seeds": ["JNJ", "LLY", "PFE", "UNH", "NVO", "MRNA", "ABBV"]
+    },
+    "energy": {
+      "label": "Energy & transition",
+      "keywords": [
+        "oil",
+        "natural gas",
+        "opec",
+        "solar",
+        "renewable",
+        "grid",
+        "nuclear",
+        "lng",
+        "energy",
+        "utility"
+      ],
+      "seeds": ["XOM", "CVX", "ENPH", "FSLR", "NEE", "CEG"]
+    }
+  }
+}
