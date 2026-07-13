@@ -24,6 +24,8 @@
         "selected": true,
         "summary": "ABBV: conviction 77; tech 80 / mom 90 / risk 55; news theme Healthcare & pharma. Rank #1 with conviction 77 (\u2265 72); among top 3 eligible names this cycle.",
         "why": "Rank #1 with conviction 77 (\u2265 72); among top 3 eligible names this cycle.",
+        "plain_language": "We picked AbbVie (ABBV) because it scored 77/100 \u2014 above our 72+ bar and ranked #1 this cycle (we take at most 3 names). On the chart, price is above its 20-day moving average and the 20-day average is still above the 50-day (classic uptrend shape). Momentum is strong: about 22% over the last month and +18% over the last two weeks. RSI is stretched (overbought) \u2014 the trend is hot, but pullbacks happen quickly at these levels. Volatility is elevated versus calmer large caps, which trimmed the risk score. Blend in one line: technical 80/100, momentum 90/100, risk 55/100 \u2192 conviction 77.",
+        "company_context": "AbbVie is active in our Healthcare & pharma bucket (12 headlines tracked this week). What's in the news lately: \"Top Research Reports for Applied Materials, Mastercard & AbbVie\"; \"Sector Update: Healthcare Stocks Gain Late Afternoon\"; \"Sector Update: Healthcare Stocks Gain Thursday Afternoon\". Headline tone skews positive \u2014 think upgrades, sector tailwinds, or upbeat catalyst language. The stock is already up ~22% in 30 days, so 'why it's working' likely includes good news and trend-following already in the price \u2014 not a promise it keeps going.",
         "agents": {
           "technical": {
             "score": 80,
@@ -58,7 +60,8 @@
           "composite_score": 62.0,
           "sample_headlines": [
             "Top Research Reports for Applied Materials, Mastercard & AbbVie",
-            "Sector Update: Healthcare Stocks Gain Late Afternoon"
+            "Sector Update: Healthcare Stocks Gain Late Afternoon",
+            "Sector Update: Healthcare Stocks Gain Thursday Afternoon"
           ]
         }
       }

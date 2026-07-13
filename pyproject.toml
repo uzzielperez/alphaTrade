@@ -21,6 +21,7 @@ swing-ibkr-mcp = "swing_trader_ibkr.mcp_server:main"
 swing-ibkr-gen-quick-wins = "swing_trader_ibkr.gen_quick_wins_site:main"
 swing-ibkr-gen-autoresearch = "swing_trader_ibkr.gen_autoresearch_site:main"
 swing-ibkr-gen-paper-trial = "swing_trader_ibkr.gen_paper_trial_site:main"
+swing-ibkr-gen-momentum-universe = "swing_trader_ibkr.gen_momentum_universe_site:main"
 swing-ibkr-pipeline = "swing_trader_ibkr.pipeline:main"
 
 [tool.setuptools.package-dir]

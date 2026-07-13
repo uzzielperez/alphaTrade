@@ -9,4 +9,5 @@ cd "${ROOT}"
 source .venv/bin/activate 2>/dev/null || true
 swing-ibkr-gen-autoresearch
 swing-ibkr-gen-paper-trial
+swing-ibkr-gen-momentum-universe
 "${ROOT}/portfolio-reveal-site/deploy.sh" "${DOMAIN}"

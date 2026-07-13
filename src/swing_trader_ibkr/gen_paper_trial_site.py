@@ -7,6 +7,7 @@ import json
 import sys
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 
 def _repo_root() -> Path:
@@ -72,6 +73,8 @@ def _build_executions(state_dict: dict) -> list[dict]:
                 row["agents"] = note.get("agents")
                 row["news"] = note.get("news")
                 row["why"] = note.get("why")
+                row["plain_language"] = note.get("plain_language")
+                row["company_context"] = note.get("company_context")
             for k in ("notional_eur", "entry_price", "stop_price", "hold_until", "reason"):
                 if entry.get(k) is not None:
                     row[k] = entry[k]
@@ -101,6 +104,8 @@ def _build_executions(state_dict: dict) -> list[dict]:
                 "agents": note.get("agents"),
                 "news": note.get("news"),
                 "why": note.get("why"),
+                "plain_language": note.get("plain_language"),
+                "company_context": note.get("company_context"),
                 "notional_eur": pos.get("notional_eur"),
                 "entry_price": pos.get("entry_price"),
                 "stop_price": pos.get("stop_price"),
@@ -127,6 +132,8 @@ def _build_executions(state_dict: dict) -> list[dict]:
                     "agents": note.get("agents") or score.get("agents"),
                     "news": note.get("news") or score.get("news"),
                     "why": note.get("why") or score.get("why"),
+                    "plain_language": note.get("plain_language") or score.get("plain_language"),
+                    "company_context": note.get("company_context") or score.get("company_context"),
                 }
             )
 
@@ -167,6 +174,34 @@ def _enrich_open_positions(state_dict: dict) -> list[dict]:
     return rows
 
 
+def _overlay_plain_from_signal(payload: dict[str, Any], signal: dict[str, Any]) -> None:
+    """Use latest scores so Surge always shows fresh plain-language copy."""
+    by_ticker: dict[str, dict[str, Any]] = {}
+    for n in signal.get("pick_notes") or []:
+        by_ticker[n["ticker"]] = n
+    for s in signal.get("scores") or []:
+        by_ticker.setdefault(s["ticker"], s)
+
+    for pos in payload.get("open_positions") or []:
+        src = by_ticker.get(pos.get("ticker", ""))
+        if not src:
+            continue
+        pos["plain_language"] = src.get("plain_language")
+        pos["company_context"] = src.get("company_context")
+        if isinstance(pos.get("pick_note"), dict):
+            pos["pick_note"]["plain_language"] = src.get("plain_language")
+            pos["pick_note"]["company_context"] = src.get("company_context")
+
+    for ex in payload.get("executions") or []:
+        src = by_ticker.get(ex.get("ticker") or "")
+        if not src:
+            continue
+        if not ex.get("plain_language"):
+            ex["plain_language"] = src.get("plain_language")
+        if not ex.get("company_context"):
+            ex["company_context"] = src.get("company_context")
+
+
 def build_payload(state_path: Path | None = None) -> dict:
     path = state_path or _state_path()
     if not path.is_file():
@@ -186,7 +221,7 @@ def build_payload(state_path: Path | None = None) -> dict:
 
     signal = score_current_picks()
 
-    return _round_floats(
+    payload = _round_floats(
         {
             "generated_on": str(date.today()),
             "demo": False,
@@ -221,6 +256,8 @@ def build_payload(state_path: Path | None = None) -> dict:
             "executions": _build_executions(state_dict),
         }
     )
+    _overlay_plain_from_signal(payload, signal)
+    return payload
 
 
 def main(argv: list[str] | None = None) -> None:

@@ -1,26 +1,26 @@
 {
-  "generated_on": "2026-07-03",
+  "generated_on": "2026-07-13",
   "source": "news_theme_scan",
   "lookback_days": 7,
   "alpaca_only": false,
   "watchlist": [
+    "SMCI",
     "PLTR",
-    "AMD",
-    "IONQ",
     "QBTS",
+    "IONQ",
+    "NVO",
     "MRNA",
-    "ABBV",
-    "ENPH",
+    "CVX",
     "CEG"
   ],
   "alpaca_symbols": [
+    "SMCI",
     "PLTR",
-    "AMD",
-    "IONQ",
     "QBTS",
+    "IONQ",
+    "NVO",
     "MRNA",
-    "ABBV",
-    "ENPH",
+    "CVX",
     "CEG"
   ],
   "theme_summaries": {
@@ -28,38 +28,74 @@
       "label": "AI & compute",
       "top": [
         {
+          "ticker": "SMCI",
+          "theme": "ai",
+          "theme_label": "AI & compute",
+          "headline_count": 12,
+          "keyword_hits": 9,
+          "sentiment_score": 11,
+          "composite_score": 67.0,
+          "alpaca_symbol": "SMCI",
+          "sample_headlines": [
+            {
+              "title": "Missed DELL\u2019s 248% Run? IGPT Quietly Turned $10K Into $16,600",
+              "provider": "24/7 Wall St.",
+              "published_at": "2026-07-13T17:17:36Z",
+              "keyword_hits": 0,
+              "sentiment": -1,
+              "link": "https://247wallst.com/investing/etf/2026/07/13/missed-dells-248-run-igpt-quietly-turned-10k-into-16600/"
+            },
+            {
+              "title": "Super Micro Computer (SMCI) Introduces DCBBS Blueprint for HPC",
+              "provider": "Insider Monkey",
+              "published_at": "2026-07-11T21:12:02Z",
+              "keyword_hits": 2,
+              "sentiment": 1,
+              "link": "https://finance.yahoo.com/markets/stocks/articles/super-micro-computer-smci-introduces-160002387.html"
+            },
+            {
+              "title": "Pushing the Edge: Super Micro Computer Reboots the AI Landscape",
+              "provider": "MarketBeat",
+              "published_at": "2026-07-11T11:55:00Z",
+              "keyword_hits": 1,
+              "sentiment": 1,
+              "link": "https://www.marketbeat.com/articles/pushing-the-edge-super-micro-computer-reboots-the-ai-landscape/?utm_source=yahoofinance&utm_medium=yahoofinance"
+            }
+          ]
+        },
+        {
           "ticker": "PLTR",
           "theme": "ai",
           "theme_label": "AI & compute",
           "headline_count": 12,
           "keyword_hits": 9,
-          "sentiment_score": 13,
-          "composite_score": 71.0,
+          "sentiment_score": 10,
+          "composite_score": 65.0,
           "alpaca_symbol": "PLTR",
           "sample_headlines": [
             {
-              "title": "Palantir stock jumps on analyst upgrade 'as profits have soared'",
-              "provider": "Yahoo Finance",
-              "published_at": "2026-07-02T14:12:51Z",
+              "title": "Palantir vs. Snowflake: Which AI Strategy Has the Better Long-Term Potential?",
+              "provider": "24/7 Wall St.",
+              "published_at": "2026-07-13T17:30:41Z",
+              "keyword_hits": 1,
+              "sentiment": 0,
+              "link": "https://247wallst.com/investing/2026/07/13/palantir-vs-snowflake-which-ai-strategy-has-the-better-long-term-potential/"
+            },
+            {
+              "title": "Forget Palantir as It Bounces Back and Get in Salesforce Before Wall Street Wakes Up to Real Value",
+              "provider": "24/7 Wall St.",
+              "published_at": "2026-07-13T17:18:11Z",
               "keyword_hits": 0,
               "sentiment": 3,
-              "link": "https://finance.yahoo.com/markets/stocks/article/palantir-stock-jumps-on-analyst-upgrade-as-profits-have-soared-141251986.html"
+              "link": "https://247wallst.com/investing/2026/07/13/forget-palantir-as-it-bounces-back-and-get-in-salesforce-before-wall-street-wakes-up-to-real-value/"
             },
             {
-              "title": "Palantir upgraded to Buy, Rivian lifts delivery outlook, Robinhood's new product",
-              "provider": "Yahoo Finance Video",
-              "published_at": "2026-07-02T19:31:45Z",
-              "keyword_hits": 0,
-              "sentiment": 2,
-              "link": "https://finance.yahoo.com/video/palantir-upgraded-to-buy-rivian-lifts-delivery-outlook-robinhoods-new-product-193145290.html"
-            },
-            {
-              "title": "Meet the Major Artificial Intelligence (AI) CPU Player That Just Joined Nvidia, Tesla, and Palantir as One of the Most Popular Stocks on Robinhood",
-              "provider": "Motley Fool",
-              "published_at": "2026-07-03T16:35:00Z",
-              "keyword_hits": 2,
-              "sentiment": 1,
-              "link": "https://www.fool.com/investing/2026/07/03/major-artificial-intelligence-ai-cpu-play-amd/"
+              "title": "Microsoft\u2019s CEO Lays Out the Next Massive AI Trade",
+              "provider": "24/7 Wall St.",
+              "published_at": "2026-07-13T16:57:40Z",
+              "keyword_hits": 1,
+              "sentiment": 0,
+              "link": "https://247wallst.com/investing/2026/07/13/microsofts-ceo-lays-out-the-next-massive-ai-trade/"
             }
           ]
         },
@@ -69,69 +105,33 @@
           "theme_label": "AI & compute",
           "headline_count": 12,
           "keyword_hits": 8,
-          "sentiment_score": 9,
-          "composite_score": 60.0,
+          "sentiment_score": 5,
+          "composite_score": 52.0,
           "alpaca_symbol": "AMD",
           "sample_headlines": [
             {
-              "title": "Up 140% YTD, Three Catalysts Will Take AMD to New Highs In 2026",
-              "provider": "24/7 Wall St.",
-              "published_at": "2026-07-03T15:57:18Z",
+              "title": "SK Hynix stock falls, leads broader chip sector declines as AI trade angst returns",
+              "provider": "Yahoo Finance",
+              "published_at": "2026-07-13T12:07:51Z",
               "keyword_hits": 1,
-              "sentiment": 1,
-              "link": "https://247wallst.com/investing/2026/07/03/up-140-ytd-three-catalysts-will-take-amd-to-new-highs-in-2026/"
+              "sentiment": -1,
+              "link": "https://finance.yahoo.com/markets/article/sk-hynix-stock-falls-leads-broader-chip-sector-declines-as-ai-trade-angst-returns-120751185.html"
             },
             {
-              "title": "Arm Holdings' Robust Licensing Business Drives AI-Fueled Growth",
-              "provider": "Zacks",
-              "published_at": "2026-07-03T14:06:00Z",
-              "keyword_hits": 0,
-              "sentiment": 1,
-              "link": "https://finance.yahoo.com/technology/ai/articles/arm-holdings-robust-licensing-business-140600801.html"
-            },
-            {
-              "title": "Broadcom Has Barely Moved in 2026. Should You Switch to AMD or Intel Now?",
-              "provider": "24/7 Wall St.",
-              "published_at": "2026-07-03T13:13:25Z",
-              "keyword_hits": 1,
-              "sentiment": 1,
-              "link": "https://247wallst.com/investing/2026/07/03/broadcom-has-barely-moved-in-2026-should-you-switch-to-amd-or-intel-now/"
-            }
-          ]
-        },
-        {
-          "ticker": "SMCI",
-          "theme": "ai",
-          "theme_label": "AI & compute",
-          "headline_count": 12,
-          "keyword_hits": 11,
-          "sentiment_score": 2,
-          "composite_score": 55.0,
-          "alpaca_symbol": "SMCI",
-          "sample_headlines": [
-            {
-              "title": "SpaceX Stock Is Joining the Nasdaq 100 Soon. What History Says Happens Next.",
-              "provider": "Barrons.com",
-              "published_at": "2026-07-03T09:44:00Z",
+              "title": "Stocks to Watch: SK Hynix, SpaceX, Intel",
+              "provider": "The Wall Street Journal",
+              "published_at": "2026-07-13T20:47:12Z",
               "keyword_hits": 0,
               "sentiment": 0,
-              "link": "https://www.barrons.com/articles/spacex-stock-nasdaq-100-17eaccd9?siteid=yhoof2&yptr=yahoo"
+              "link": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-07-13-2026/card/stocks-to-watch-sk-hynix-intel-akzo-nobel-Kz6QtkxLQjQNjN4ji1kT?siteid=yhoof2&yptr=yahoo"
             },
             {
-              "title": "Amdocs, (DOX), 1Finity, Supermicro (SMCI) Validate AI-RAN Blueprint with NVIDIA (NVDA) Infrastructure",
-              "provider": "Insider Monkey",
-              "published_at": "2026-07-02T22:12:52Z",
+              "title": "U.S. Stocks Fall as AI Selloff, Oil Jump Rattle Markets",
+              "provider": "The Wall Street Journal",
+              "published_at": "2026-07-13T20:43:00Z",
               "keyword_hits": 1,
-              "sentiment": 1,
-              "link": "https://finance.yahoo.com/technology/ai/articles/amdocs-dox-1finity-supermicro-smci-221252522.html"
-            },
-            {
-              "title": "Super Micro\u2019s Comments on Chip Smuggling Inquiry Lift the Stock",
-              "provider": "Barrons.com",
-              "published_at": "2026-07-02T20:25:00Z",
-              "keyword_hits": 1,
-              "sentiment": 1,
-              "link": "https://www.barrons.com/articles/super-micro-stock-chip-smuggling-40c4cc7a?siteid=yhoof2&yptr=yahoo"
+              "sentiment": -1,
+              "link": "https://www.wsj.com/finance/stocks/u-s-stocks-fall-as-ai-selloff-oil-jump-rattle-markets-d51727c8?siteid=yhoof2&yptr=yahoo"
             }
           ]
         }
@@ -142,74 +142,74 @@
       "label": "Quantum computing",
       "top": [
         {
-          "ticker": "IONQ",
-          "theme": "quantum",
-          "theme_label": "Quantum computing",
-          "headline_count": 12,
-          "keyword_hits": 18,
-          "sentiment_score": 12,
-          "composite_score": 96.0,
-          "alpaca_symbol": "IONQ",
-          "sample_headlines": [
-            {
-              "title": "IQM Begins Trading: What to Know About the Newly Listed Quantum Stock",
-              "provider": "Barrons.com",
-              "published_at": "2026-07-02T18:39:00Z",
-              "keyword_hits": 1,
-              "sentiment": 1,
-              "link": "https://www.barrons.com/articles/iqm-stock-begins-trading-quantum-413ca655?siteid=yhoof2&yptr=yahoo"
-            },
-            {
-              "title": "A Revolutionary Technology Narrative Has Surged\u2014Don\u2019t Take the Bait",
-              "provider": "24/7 Wall St.",
-              "published_at": "2026-07-02T12:05:38Z",
-              "keyword_hits": 2,
-              "sentiment": 2,
-              "link": "https://247wallst.com/investing/2026/07/02/a-revolutionary-technology-narrative-has-surged-dont-take-the-bait/"
-            },
-            {
-              "title": "IonQ (IONQ) Stock Looks Pricey On Earnings Yet Strong On Returns",
-              "provider": "Simply Wall St.",
-              "published_at": "2026-07-02T03:28:20Z",
-              "keyword_hits": 2,
-              "sentiment": 2,
-              "link": "https://finance.yahoo.com/markets/stocks/articles/ionq-ionq-stock-looks-pricey-032820016.html"
-            }
-          ]
-        },
-        {
           "ticker": "QBTS",
           "theme": "quantum",
           "theme_label": "Quantum computing",
           "headline_count": 12,
-          "keyword_hits": 20,
+          "keyword_hits": 23,
           "sentiment_score": 5,
-          "composite_score": 88.0,
+          "composite_score": 97.0,
           "alpaca_symbol": "QBTS",
           "sample_headlines": [
             {
-              "title": "D-Wave Quantum (QBTS) Secures NSF Grant For Yale Led Fault Tolerance Research",
-              "provider": "Simply Wall St.",
-              "published_at": "2026-07-02T13:15:34Z",
+              "title": "Why IonQ Stock Is on a Losing Streak Even as Quantum Sector Booms",
+              "provider": "Barrons.com",
+              "published_at": "2026-07-13T20:14:00Z",
+              "keyword_hits": 3,
+              "sentiment": -1,
+              "link": "https://www.barrons.com/articles/ionq-stock-quantum-computing-3817f029?siteid=yhoof2&yptr=yahoo"
+            },
+            {
+              "title": "IonQ's Roadmap Execution Underpins Commercial Growth",
+              "provider": "Zacks",
+              "published_at": "2026-07-13T16:33:00Z",
               "keyword_hits": 2,
               "sentiment": 0,
-              "link": "https://finance.yahoo.com/technology/ai/articles/d-wave-quantum-qbts-secures-131534566.html"
+              "link": "https://finance.yahoo.com/technology/ai/articles/ionqs-roadmap-execution-underpins-commercial-163300743.html"
             },
             {
-              "title": "A Revolutionary Technology Narrative Has Surged\u2014Don\u2019t Take the Bait",
+              "title": "IonQ Tumbles 8%, D-Wave, Rigetti, Quantum Computing Drop 6% as Risk-Off Ripple Effects Hit Speculative Quantum Stocks",
               "provider": "24/7 Wall St.",
-              "published_at": "2026-07-02T12:05:38Z",
-              "keyword_hits": 2,
-              "sentiment": 2,
-              "link": "https://247wallst.com/investing/2026/07/02/a-revolutionary-technology-narrative-has-surged-dont-take-the-bait/"
+              "published_at": "2026-07-13T16:16:22Z",
+              "keyword_hits": 3,
+              "sentiment": -1,
+              "link": "https://247wallst.com/investing/2026/07/13/ionq-tumbles-8-d-wave-rigetti-quantum-computing-drop-6-as-risk-off-ripple-effects-hit-speculative-quantum-stocks/"
+            }
+          ]
+        },
+        {
+          "ticker": "IONQ",
+          "theme": "quantum",
+          "theme_label": "Quantum computing",
+          "headline_count": 12,
+          "keyword_hits": 21,
+          "sentiment_score": 1,
+          "composite_score": 83.0,
+          "alpaca_symbol": "IONQ",
+          "sample_headlines": [
+            {
+              "title": "Why IonQ Stock Is on a Losing Streak Even as Quantum Sector Booms",
+              "provider": "Barrons.com",
+              "published_at": "2026-07-13T20:14:00Z",
+              "keyword_hits": 3,
+              "sentiment": -1,
+              "link": "https://www.barrons.com/articles/ionq-stock-quantum-computing-3817f029?siteid=yhoof2&yptr=yahoo"
             },
             {
-              "title": "Wall Street Loves Quantinuum Stock: Is it a Buy on the Post-IPO Rally?",
+              "title": "IonQ's Roadmap Execution Underpins Commercial Growth",
               "provider": "Zacks",
-              "published_at": "2026-07-01T19:00:00Z",
-              "keyword_hits": 1,
-              "sentiment": 2,
-              "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-loves-quantinuum-stock-190000249.html"
+              "published_at": "2026-07-13T16:33:00Z",
+              "keyword_hits": 2,
+              "sentiment": 0,
+              "link": "https://finance.yahoo.com/technology/ai/articles/ionqs-roadmap-execution-underpins-commercial-163300743.html"
+            },
+            {
+              "title": "Can Rigetti's Infrastructure Edge Power the Next Quantum Revolution?",
+              "provider": "Zacks",
+              "published_at": "2026-07-13T16:21:00Z",
+              "keyword_hits": 2,
+              "sentiment": 0,
+              "link": "https://finance.yahoo.com/technology/ai/articles/rigettis-infrastructure-edge-power-next-162100091.html"
             }
           ]
         },
@@ -217,77 +217,113 @@
           "ticker": "RGTI",
           "theme": "quantum",
           "theme_label": "Quantum computing",
-          "headline_count": 12,
-          "keyword_hits": 17,
-          "sentiment_score": 4,
-          "composite_score": 77.0,
+          "headline_count": 9,
+          "keyword_hits": 11,
+          "sentiment_score": -2,
+          "composite_score": 42.5,
           "alpaca_symbol": "RGTI",
           "sample_headlines": [
             {
-              "title": "Rigetti Computing, Inc. (RGTI) Stock Moves -3.85%: What You Should Know",
+              "title": "Can Rigetti's Infrastructure Edge Power the Next Quantum Revolution?",
               "provider": "Zacks",
-              "published_at": "2026-07-02T21:50:04Z",
-              "keyword_hits": 0,
-              "sentiment": 0,
-              "link": "https://finance.yahoo.com/markets/stocks/articles/rigetti-computing-inc-rgti-stock-215004274.html"
-            },
-            {
-              "title": "A Revolutionary Technology Narrative Has Surged\u2014Don\u2019t Take the Bait",
-              "provider": "24/7 Wall St.",
-              "published_at": "2026-07-02T12:05:38Z",
+              "published_at": "2026-07-13T16:21:00Z",
               "keyword_hits": 2,
-              "sentiment": 2,
-              "link": "https://247wallst.com/investing/2026/07/02/a-revolutionary-technology-narrative-has-surged-dont-take-the-bait/"
+              "sentiment": 0,
+              "link": "https://finance.yahoo.com/technology/ai/articles/rigettis-infrastructure-edge-power-next-162100091.html"
             },
             {
-              "title": "Rigetti Computing, Inc. (RGTI) Registers a Bigger Fall Than the Market: Important Facts to Note",
-              "provider": "Zacks",
-              "published_at": "2026-07-01T22:00:06Z",
+              "title": "IonQ Tumbles 8%, D-Wave, Rigetti, Quantum Computing Drop 6% as Risk-Off Ripple Effects Hit Speculative Quantum Stocks",
+              "provider": "24/7 Wall St.",
+              "published_at": "2026-07-13T16:16:22Z",
+              "keyword_hits": 3,
+              "sentiment": -1,
+              "link": "https://247wallst.com/investing/2026/07/13/ionq-tumbles-8-d-wave-rigetti-quantum-computing-drop-6-as-risk-off-ripple-effects-hit-speculative-quantum-stocks/"
+            },
+            {
+              "title": "Rigetti Computing (RGTI) Revenue Fell 34% And Dilution Rose, Is It Above Fair Value?",
+              "provider": "Simply Wall St.",
+              "published_at": "2026-07-11T00:18:22Z",
               "keyword_hits": 0,
               "sentiment": -1,
-              "link": "https://finance.yahoo.com/markets/stocks/articles/rigetti-computing-inc-rgti-registers-220006187.html"
+              "link": "https://finance.yahoo.com/markets/stocks/articles/rigetti-computing-rgti-revenue-fell-001822206.html"
             }
           ]
         }
       ],
-      "total_headlines": 60
+      "total_headlines": 57
     },
     "healthcare": {
       "label": "Healthcare & pharma",
       "top": [
         {
-          "ticker": "MRNA",
+          "ticker": "NVO",
           "theme": "healthcare",
           "theme_label": "Healthcare & pharma",
           "headline_count": 12,
           "keyword_hits": 12,
-          "sentiment_score": 7,
-          "composite_score": 68.0,
+          "sentiment_score": 4,
+          "composite_score": 62.0,
+          "alpaca_symbol": "NVO",
+          "sample_headlines": [
+            {
+              "title": "Prediction: 1 New Reason Eli Lilly Stock Could Still Be Headed Higher",
+              "provider": "24/7 Wall St.",
+              "published_at": "2026-07-13T18:00:35Z",
+              "keyword_hits": 0,
+              "sentiment": 0,
+              "link": "https://247wallst.com/investing/2026/07/13/prediction-1-new-reason-eli-lilly-stock-could-still-be-headed-higher/"
+            },
+            {
+              "title": "3 Dividend Stocks That Are No-Brainer Buys Heading Into the Second Half of 2026",
+              "provider": "Motley Fool",
+              "published_at": "2026-07-11T13:35:00Z",
+              "keyword_hits": 0,
+              "sentiment": 1,
+              "link": "https://www.fool.com/investing/2026/07/11/3-dividend-stocks-that-are-no-brainer-buys-heading/"
+            },
+            {
+              "title": "Is Pfizer on Track to Launch Its Next Lipitor -- This Time in the Weight-Loss Market?",
+              "provider": "Motley Fool",
+              "published_at": "2026-07-10T23:35:00Z",
+              "keyword_hits": 0,
+              "sentiment": -1,
+              "link": "https://www.fool.com/investing/2026/07/10/is-pfizer-on-track-to-launch-its-next-lipitor-this/"
+            }
+          ]
+        },
+        {
+          "ticker": "MRNA",
+          "theme": "healthcare",
+          "theme_label": "Healthcare & pharma",
+          "headline_count": 12,
+          "keyword_hits": 9,
+          "sentiment_score": 8,
+          "composite_score": 61.0,
           "alpaca_symbol": "MRNA",
           "sample_headlines": [
             {
-              "title": "Jim Cramer turns bullish on health care stock after years of doubt",
-              "provider": "TheStreet",
-              "published_at": "2026-07-03T16:03:00Z",
-              "keyword_hits": 2,
-              "sentiment": 1,
-              "link": "https://www.thestreet.com/investing/jim-cramer-moderna-stock-buy-mrna-pipeline"
-            },
-            {
-              "title": "Moderna vs. Recursion: Which Cutting-Edge Pharma Stock Is a Better Buy in 2026?",
-              "provider": "Motley Fool",
-              "published_at": "2026-07-03T15:34:15Z",
-              "keyword_hits": 3,
+              "title": "What It Means To Hold Moderna Stock In A Crash",
+              "provider": "Trefis",
+              "published_at": "2026-07-13T13:12:08Z",
+              "keyword_hits": 0,
               "sentiment": -1,
-              "link": "https://www.fool.com/coverage/better-buy/2026/07/03/moderna-vs-recursion-which-cutting-edge-pharma-stock-is-a-better-buy-in-2026/"
+              "link": "https://www.trefis.com/articles/606834/what-it-means-to-hold-moderna-stock-in-a-crash/2026-07-13"
             },
             {
-              "title": "MRNA Stock on the Move: What Sparked the 33.5% Jump in the Past Week?",
-              "provider": "Zacks",
-              "published_at": "2026-07-03T15:32:00Z",
-              "keyword_hits": 2,
+              "title": "Moderna, Takeda and Capricor on the verge of notching big drug approvals",
+              "provider": "Pharma Voice",
+              "published_at": "2026-07-13T08:20:00Z",
+              "keyword_hits": 3,
               "sentiment": 1,
-              "link": "https://finance.yahoo.com/markets/stocks/articles/mrna-stock-move-sparked-33-153200195.html"
+              "link": "https://www.pharmavoice.com/news/Moderna-Takeda-Capricor-drug-approvals-q3/824993/"
+            },
+            {
+              "title": "US Stock Market Today: S&P 500 Futures Rise As Inflation Cools And Earnings Loom",
+              "provider": "Simply Wall St.",
+              "published_at": "2026-07-13T08:10:32Z",
+              "keyword_hits": 0,
+              "sentiment": 1,
+              "link": "https://finance.yahoo.com/markets/stocks/articles/us-stock-market-today-p-081032919.html"
             }
           ]
         },
@@ -296,70 +332,34 @@
           "theme": "healthcare",
           "theme_label": "Healthcare & pharma",
           "headline_count": 12,
-          "keyword_hits": 8,
-          "sentiment_score": 10,
-          "composite_score": 62.0,
+          "keyword_hits": 10,
+          "sentiment_score": 2,
+          "composite_score": 52.0,
           "alpaca_symbol": "ABBV",
           "sample_headlines": [
             {
-              "title": "Top Research Reports for Applied Materials, Mastercard & AbbVie",
-              "provider": "Zacks",
-              "published_at": "2026-07-02T20:47:00Z",
-              "keyword_hits": 0,
-              "sentiment": 2,
-              "link": "https://finance.yahoo.com/markets/stocks/articles/top-research-reports-applied-materials-204700852.html"
-            },
-            {
-              "title": "Sector Update: Healthcare Stocks Gain Late Afternoon",
-              "provider": "MT Newswires",
-              "published_at": "2026-07-02T19:34:34Z",
-              "keyword_hits": 1,
-              "sentiment": 1,
-              "link": "https://finance.yahoo.com/healthcare/articles/sector-healthcare-stocks-gain-afternoon-193434044.html"
-            },
-            {
-              "title": "Sector Update: Healthcare Stocks Gain Thursday Afternoon",
-              "provider": "MT Newswires",
-              "published_at": "2026-07-02T17:42:47Z",
-              "keyword_hits": 1,
-              "sentiment": 1,
-              "link": "https://finance.yahoo.com/healthcare/articles/sector-healthcare-stocks-gain-thursday-174247649.html"
-            }
-          ]
-        },
-        {
-          "ticker": "LLY",
-          "theme": "healthcare",
-          "theme_label": "Healthcare & pharma",
-          "headline_count": 12,
-          "keyword_hits": 8,
-          "sentiment_score": 9,
-          "composite_score": 60.0,
-          "alpaca_symbol": "LLY",
-          "sample_headlines": [
-            {
-              "title": "Here's Why Viking Therapeutics Stock Surged Higher in June",
-              "provider": "Motley Fool",
-              "published_at": "2026-07-03T13:45:39Z",
-              "keyword_hits": 1,
-              "sentiment": 1,
-              "link": "https://www.fool.com/investing/2026/07/03/heres-why-viking-therapeutics-stock-surged-higher/"
-            },
-            {
-              "title": "Can Medicare Bridge Help Novo Nordisk Defend Its GLP-1 Leadership?",
-              "provider": "Zacks",
-              "published_at": "2026-07-03T13:12:00Z",
+              "title": "How Does LLY Stock Reach $2,100?",
+              "provider": "Trefis",
+              "published_at": "2026-07-13T13:12:06Z",
               "keyword_hits": 0,
               "sentiment": 0,
-              "link": "https://finance.yahoo.com/healthcare/articles/medicare-bridge-help-novo-nordisk-131200842.html"
+              "link": "https://www.trefis.com/articles/606819/how-does-lly-stock-reach-2100/2026-07-13"
             },
             {
-              "title": "These 7 Stocks Are Analyst Favorites For Magnificent Earnings Growth; Data Center Play Leads EPS Gauge",
-              "provider": "Investor's Business Daily",
-              "published_at": "2026-07-03T12:00:21Z",
+              "title": "The Real Case for Buying Johnson & Johnson (JNJ) Before July 15",
+              "provider": "24/7 Wall St.",
+              "published_at": "2026-07-13T12:30:17Z",
+              "keyword_hits": 1,
+              "sentiment": 1,
+              "link": "https://247wallst.com/investing/2026/07/13/the-real-case-for-buying-johnson-johnson-jnj-before-july-15/"
+            },
+            {
+              "title": "AbbVie Is Already a Dividend King. Here's Why the $10.9 Billion Apogee Deal Could Make It a Dynasty",
+              "provider": "Motley Fool",
+              "published_at": "2026-07-12T00:35:00Z",
               "keyword_hits": 0,
-              "sentiment": 2,
-              "link": "https://www.investors.com/research/best-stocks-seven-magnificent-stocks-earnings-growth/?src=A00220&yptr=yahoo"
+              "sentiment": 1,
+              "link": "https://www.fool.com/investing/2026/07/11/abbvie-is-already-a-dividend-king-heres-why-the-10/"
             }
           ]
         }
@@ -370,38 +370,38 @@
       "label": "Energy & transition",
       "top": [
         {
-          "ticker": "ENPH",
+          "ticker": "CVX",
           "theme": "energy",
           "theme_label": "Energy & transition",
           "headline_count": 12,
-          "keyword_hits": 19,
-          "sentiment_score": 6,
-          "composite_score": 87.0,
-          "alpaca_symbol": "ENPH",
+          "keyword_hits": 12,
+          "sentiment_score": 12,
+          "composite_score": 78.0,
+          "alpaca_symbol": "CVX",
           "sample_headlines": [
             {
-              "title": "Jim Cramer on Enphase Energy: \u201cIt\u2019s Too Erratic, Too Episodic\u201d",
-              "provider": "Insider Monkey",
-              "published_at": "2026-07-03T08:17:28Z",
+              "title": "Oil Surges As Trump Asserts Control Over Strait Of Hormuz; What Happens Now",
+              "provider": "Investor's Business Daily",
+              "published_at": "2026-07-13T21:35:28Z",
+              "keyword_hits": 2,
+              "sentiment": 3,
+              "link": "https://www.investors.com/news/oil-prices-jump-trump-hormuz-guardian-us-iran-escalation-tests-market-calm/?src=A00220&yptr=yahoo"
+            },
+            {
+              "title": "Update: US Equity Indexes Slump, Crude Oil Soars as Trump Plans to Reinstate Iran Blockade, Impose 20% Toll on Hormuz Cargo",
+              "provider": "MT Newswires",
+              "published_at": "2026-07-13T21:09:47Z",
+              "keyword_hits": 1,
+              "sentiment": 1,
+              "link": "https://finance.yahoo.com/markets/articles/us-equity-indexes-slump-crude-210947416.html"
+            },
+            {
+              "title": "Soaring Energy Profits Won\u2019t Last. Where to Find Bargains Now.",
+              "provider": "Barrons.com",
+              "published_at": "2026-07-13T20:07:00Z",
               "keyword_hits": 1,
               "sentiment": 2,
-              "link": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-enphase-energy-too-081728059.html"
-            },
-            {
-              "title": "Here's Why Enphase Energy (ENPH) Fell More Than Broader Market",
-              "provider": "Zacks",
-              "published_at": "2026-07-01T21:50:05Z",
-              "keyword_hits": 1,
-              "sentiment": 0,
-              "link": "https://finance.yahoo.com/markets/stocks/articles/heres-why-enphase-energy-enph-215005703.html"
-            },
-            {
-              "title": "Who wins if the US restricts Chinese solar inverters?",
-              "provider": "Investing.com",
-              "published_at": "2026-07-01T14:04:00Z",
-              "keyword_hits": 3,
-              "sentiment": 0,
-              "link": "https://finance.yahoo.com/energy/articles/wins-us-restricts-chinese-solar-140400911.html"
+              "link": "https://www.barrons.com/articles/energy-stocks-where-to-invest-8b505444?siteid=yhoof2&yptr=yahoo"
             }
           ]
         },
@@ -416,69 +416,69 @@
           "alpaca_symbol": "CEG",
           "sample_headlines": [
             {
-              "title": "Constellation Energy Corporation (CEG) Stock Moves 1.16%: What You Should Know",
+              "title": "Soaring Energy Profits Won\u2019t Last. Where to Find Bargains Now.",
+              "provider": "Barrons.com",
+              "published_at": "2026-07-13T20:07:00Z",
+              "keyword_hits": 1,
+              "sentiment": 2,
+              "link": "https://www.barrons.com/articles/energy-stocks-where-to-invest-8b505444?siteid=yhoof2&yptr=yahoo"
+            },
+            {
+              "title": "Will Constellation Benefit From America's Rising Electricity Needs?",
               "provider": "Zacks",
-              "published_at": "2026-07-02T21:45:05Z",
+              "published_at": "2026-07-13T16:12:00Z",
+              "keyword_hits": 0,
+              "sentiment": 0,
+              "link": "https://finance.yahoo.com/energy/articles/constellation-benefit-americas-rising-electricity-161200525.html"
+            },
+            {
+              "title": "Constellation Energy Is Helping Solve the AI Power Crunch. Here's Why You Shouldn't Hesitate to Buy It Right Now.",
+              "provider": "Motley Fool",
+              "published_at": "2026-07-11T18:35:00Z",
               "keyword_hits": 1,
               "sentiment": 0,
-              "link": "https://finance.yahoo.com/markets/stocks/articles/constellation-energy-corporation-ceg-stock-214505964.html"
-            },
-            {
-              "title": "Energy Transition Today - Driving Grid Stability With Vehicle-To-Grid Innovation",
-              "provider": "Simply Wall St.",
-              "published_at": "2026-07-02T11:38:03Z",
-              "keyword_hits": 3,
-              "sentiment": 1,
-              "link": "https://finance.yahoo.com/energy/articles/energy-transition-today-driving-grid-113803365.html"
-            },
-            {
-              "title": "Is Constellation Energy Corporation (CEG) Among the Best AI Power Grid Stocks to Buy According to Analysts?",
-              "provider": "Insider Monkey",
-              "published_at": "2026-07-02T08:49:39Z",
-              "keyword_hits": 2,
-              "sentiment": 0,
-              "link": "https://finance.yahoo.com/markets/stocks/articles/constellation-energy-corporation-ceg-among-084939644.html"
+              "link": "https://www.fool.com/investing/2026/07/11/constellation-energy-is-helping-solve-the-ai-power/"
             }
           ]
         },
         {
-          "ticker": "CVX",
+          "ticker": "XOM",
           "theme": "energy",
           "theme_label": "Energy & transition",
           "headline_count": 12,
-          "keyword_hits": 6,
-          "sentiment_score": 14,
-          "composite_score": 64.0,
-          "alpaca_symbol": "CVX",
+          "keyword_hits": 12,
+          "sentiment_score": 6,
+          "composite_score": 66.0,
+          "alpaca_symbol": "XOM",
           "sample_headlines": [
             {
-              "title": "2 Cash-Producing Stocks to Keep an Eye On and 1 We Brush Off",
-              "provider": "StockStory",
-              "published_at": "2026-07-03T14:18:06Z",
-              "keyword_hits": 0,
-              "sentiment": 1,
-              "link": "https://finance.yahoo.com/markets/stocks/articles/2-cash-producing-stocks-keep-141806248.html"
-            },
-            {
-              "title": "Can OXY's Robust Proved Reserves Strengthen Its Long-Term Returns?",
-              "provider": "Zacks",
-              "published_at": "2026-07-03T14:03:00Z",
-              "keyword_hits": 0,
+              "title": "Soaring Energy Profits Won\u2019t Last. Where to Find Bargains Now.",
+              "provider": "Barrons.com",
+              "published_at": "2026-07-13T20:07:00Z",
+              "keyword_hits": 1,
               "sentiment": 2,
-              "link": "https://finance.yahoo.com/energy/articles/oxys-robust-proved-reserves-strengthen-140300447.html"
+              "link": "https://www.barrons.com/articles/energy-stocks-where-to-invest-8b505444?siteid=yhoof2&yptr=yahoo"
             },
             {
-              "title": "Chevron Corporation (CVX) Is a Trending Stock: Facts to Know Before Betting on It",
-              "provider": "Zacks",
-              "published_at": "2026-07-03T13:00:07Z",
-              "keyword_hits": 0,
+              "title": "ExxonMobil (XOM) Faces Fresh Oil Risk After Strait Of Hormuz Closure",
+              "provider": "Simply Wall St.",
+              "published_at": "2026-07-13T18:10:43Z",
+              "keyword_hits": 1,
               "sentiment": 0,
-              "link": "https://finance.yahoo.com/markets/stocks/articles/chevron-corporation-cvx-trending-stock-130007406.html"
+              "link": "https://finance.yahoo.com/energy/articles/exxonmobil-xom-faces-fresh-oil-181043516.html"
+            },
+            {
+              "title": "BATL, TPET, WTI, XOM, USO Stocks Climb Amid Escalating US-Iran Conflict: Oil Nears $80 A Barrel",
+              "provider": "Stocktwits",
+              "published_at": "2026-07-13T02:35:12Z",
+              "keyword_hits": 1,
+              "sentiment": 1,
+              "link": "https://stocktwits.com/news-articles/markets/equity/batl-tpet-wti-xom-uso-stocks-climb-amid-escalating-us-iran-conflict/cZmz9IfR7oa"
             }
           ]
         }
       ],
-      "total_headlines": 67
+      "total_headlines": 72
     }
   }
 }

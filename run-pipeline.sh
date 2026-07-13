@@ -19,33 +19,34 @@ echo "==> [1/6] News watchlist"
 if [[ "${SKIP_NEWS}" == "1" ]]; then
   echo "    skipped (SKIP_NEWS=1)"
 else
-  NEWS_ARGS=()
   if [[ "${ALPACA_NEWS}" == "1" ]]; then
-    NEWS_ARGS+=(--alpaca-only)
+    swing-ibkr news apply --alpaca-only
+  else
+    swing-ibkr news apply
   fi
-  swing-ibkr news apply "${NEWS_ARGS[@]}"
 fi
 
 echo "==> [2/6] Autoresearch data cache"
-PREP_ARGS=()
 if [[ "${REFRESH_DATA}" == "1" ]]; then
-  PREP_ARGS+=(--refresh-data)
+  swing-ibkr autoresearch prepare --refresh-data
+else
+  swing-ibkr autoresearch prepare
 fi
-swing-ibkr autoresearch prepare "${PREP_ARGS[@]}"
 
 echo "==> [3/6] Autoresearch experiment + site JSON"
 swing-ibkr autoresearch run
 
-echo "==> [4/6] Quick Wins scorecard JSON"
+echo "==> [4/7] Quick Wins + momentum/universe JSON"
 swing-ibkr-gen-quick-wins
+swing-ibkr-gen-momentum-universe
 
-echo "==> [5/6] Paper trial + site JSON"
+echo "==> [5/7] Paper trial + site JSON"
 if [[ -f "${ROOT}/reports/paper-trial-state.json" ]]; then
   swing-ibkr paper-trial run || echo "    paper-trial run skipped (non-fatal)"
 fi
 swing-ibkr-gen-paper-trial
 
-echo "==> [6/6] Deploy Surge site"
+echo "==> [6/7] Deploy Surge site"
 if [[ "${SKIP_DEPLOY}" == "1" ]]; then
   echo "    skipped (SKIP_DEPLOY=1)"
 else

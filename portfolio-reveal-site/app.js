@@ -143,6 +143,9 @@ let allocationChart;
 let arEquityChart;
 let arExcessChart;
 let arDrawdownChart;
+let muRet30Chart;
+let muAgentChart;
+let muThemeChart;
 let compareAll = false;
 
 /** Comma-separated tickers from data/quick-wins.json (watchlist); drives Quick Wins sleeve wording in the mix legend. */
@@ -694,6 +697,136 @@ function renderAutoresearchCharts(data) {
   }
 }
 
+async function loadMomentumUniverse() {
+  const meta = document.getElementById("muMeta");
+  const explainer = document.getElementById("muExplainer");
+  const health = document.getElementById("muHealth");
+  const table = document.getElementById("muTickerTable");
+  const tips = document.getElementById("muTips");
+  if (!meta) return;
+
+  try {
+    const r = await fetch("data/momentum-universe.json", { cache: "no-store" });
+    if (!r.ok) throw new Error("not found");
+    const data = await r.json();
+    const h = data.universe_health || {};
+    const bt = data.backtest || {};
+    const w = data.agent_weights || {};
+
+    meta.textContent =
+      `Universe ${data.generated_on || "—"} · ${h.ticker_count ?? 0} tickers · ` +
+      `${h.eligible_count ?? 0} above threshold ${data.rules?.score_threshold ?? 72} · ` +
+      `benchmark 30d ${pct(data.benchmark_ret30 || 0)}`;
+
+    if (explainer) {
+      const ex = data.momentum_explainer || {};
+      explainer.innerHTML = `
+        <div class="mu-explainer-grid">
+          <div class="mu-explainer-card"><h5>Momentum</h5><p>${ex.what || ""}</p></div>
+          <div class="mu-explainer-card"><h5>Sharpe &amp; risk</h5><p>${ex.sharpe || ""}</p></div>
+          <div class="mu-explainer-card"><h5>Universe</h5><p>${ex.universe || ""}</p></div>
+        </div>`;
+    }
+
+    if (health) {
+      const sharpe = bt.sharpe != null ? bt.sharpe.toFixed(2) : "—";
+      const alpha = bt.alpha_annualized != null ? pct(bt.alpha_annualized) + "/yr" : "—";
+      health.innerHTML = `
+        <div class="ar-metric-card"><h5>Avg 30d momentum</h5><p>${pct(h.avg_ret30 || 0)}</p></div>
+        <div class="ar-metric-card"><h5>Avg volatility</h5><p>${((h.avg_vol20 || 0) * 100).toFixed(0)}%</p></div>
+        <div class="ar-metric-card"><h5>Eligible picks</h5><p>${h.eligible_count ?? 0} / ${h.ticker_count ?? 0}</p></div>
+        <div class="ar-metric-card"><h5>Backtest Sharpe</h5><p>${sharpe}</p></div>
+        <div class="ar-metric-card"><h5>Backtest alpha</h5><p class="gold">${alpha}</p></div>
+        <div class="ar-metric-card"><h5>MOM weight</h5><p>${((w.momentum || 0.35) * 100).toFixed(0)}%</p></div>
+      `;
+    }
+
+    const tickers = data.tickers || [];
+    if (muRet30Chart && tickers.length) {
+      muRet30Chart.data.labels = tickers.map((t) => t.ticker);
+      muRet30Chart.data.datasets = [
+        {
+          label: "30d return",
+          data: tickers.map((t) => (t.ret30 || 0) * 100),
+          backgroundColor: tickers.map((t) =>
+            t.selected ? "rgba(49,212,122,0.85)" : t.eligible ? "rgba(102,185,255,0.7)" : "rgba(255,122,122,0.45)",
+          ),
+        },
+        {
+          label: "Benchmark 30d",
+          data: tickers.map(() => (data.benchmark_ret30 || 0) * 100),
+          type: "line",
+          borderColor: "#f5d76e",
+          borderDash: [6, 4],
+          borderWidth: 2,
+          pointRadius: 0,
+          fill: false,
+        },
+      ];
+      muRet30Chart.update("none");
+    }
+
+    if (muAgentChart && tickers.length) {
+      muAgentChart.data.labels = tickers.map((t) => t.ticker);
+      muAgentChart.data.datasets = [
+        { label: "Technical", data: tickers.map((t) => t.technical), backgroundColor: "rgba(102,185,255,0.75)" },
+        { label: "Momentum", data: tickers.map((t) => t.momentum), backgroundColor: "rgba(49,212,122,0.75)" },
+        { label: "Risk", data: tickers.map((t) => t.risk), backgroundColor: "rgba(255,179,71,0.75)" },
+      ];
+      muAgentChart.update("none");
+    }
+
+    const themes = data.themes || [];
+    if (muThemeChart && themes.length) {
+      muThemeChart.data.labels = themes.map((t) => t.label);
+      muThemeChart.data.datasets = [
+        {
+          label: "Headlines (top 3 tickers)",
+          data: themes.map((t) => t.headline_count || 0),
+          backgroundColor: "rgba(199,146,234,0.7)",
+        },
+      ];
+      muThemeChart.update("none");
+    }
+
+    if (table) {
+      const rows = tickers
+        .map(
+          (t) => `<tr>
+            <td>${t.ticker}</td>
+            <td>${t.conviction}</td>
+            <td class="${t.ret30 >= 0 ? "alpha-pos" : "alpha-neg"}">${pct(t.ret30 || 0)}</td>
+            <td class="${t.rel_mom30 >= 0 ? "alpha-pos" : "alpha-neg"}">${pct(t.rel_mom30 || 0)}</td>
+            <td>${t.momentum}</td>
+            <td>${((t.vol20 || 0) * 100).toFixed(0)}%</td>
+            <td>${t.theme || "—"}</td>
+            <td>${t.selected ? "✓ pick" : t.eligible ? "eligible" : "—"}</td>
+          </tr>`,
+        )
+        .join("");
+      table.innerHTML = `<table class="compare-table"><thead><tr>
+        <th>Ticker</th><th>Conv.</th><th>30d</th><th>vs bench</th><th>Mom score</th><th>Vol</th><th>Theme</th><th>Status</th>
+      </tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    if (tips) {
+      const items = (data.improvement_tips || [])
+        .map(
+          (tip) => `<div class="mu-tip mu-tip--${tip.priority || "info"}">
+            <strong>${tip.title}</strong><p>${tip.body}</p></div>`,
+        )
+        .join("");
+      tips.innerHTML = `<h4 class="pt-section-title">How to improve the universe &amp; momentum edge</h4>${items}`;
+    }
+  } catch {
+    if (meta) meta.textContent = "";
+    if (explainer) {
+      explainer.innerHTML =
+        '<p class="quick-wins-empty">Run <code>swing-ibkr-gen-momentum-universe</code> then redeploy.</p>';
+    }
+  }
+}
+
 async function loadPaperTrialJournal() {
   const meta = document.getElementById("ptMeta");
   const metricsEl = document.getElementById("ptMetrics");
@@ -720,9 +853,19 @@ async function loadPaperTrialJournal() {
     return `<div class="pt-news"><strong>${news.theme || "News"}</strong> · ${news.headline_count ?? "—"} headlines · sentiment ${news.sentiment_score ?? "—"}${heads ? `<ul>${heads}</ul>` : ""}</div>`;
   }
 
+  function plainLanguageBlock(item) {
+    const plain = item.plain_language || item.pick_note?.plain_language;
+    const company = item.company_context || item.pick_note?.company_context;
+    if (!plain && !company) return "";
+    return `${plain ? `<div class="pt-plain"><h5>In plain English</h5><p>${plain}</p></div>` : ""}${
+      company ? `<div class="pt-company"><h5>What's going on &amp; why it's moving</h5><p>${company}</p></div>` : ""
+    }`;
+  }
+
   function pickCard(ex) {
     const agents = agentBlock(ex.agents);
     const news = newsBlock(ex.news);
+    const plain = plainLanguageBlock(ex);
     const why = ex.why ? `<p class="pt-why">${ex.why}</p>` : "";
     const detail =
       ex.action === "BUY"
@@ -737,7 +880,7 @@ async function loadPaperTrialJournal() {
         ${ex.conviction != null ? `<span class="pt-conviction">conv ${ex.conviction}</span>` : ""}
       </header>
       <p class="pt-exec-summary">${ex.summary || ""}</p>
-      ${why}${detail}${agents}${news}
+      ${plain}${why}${detail}${agents}${news}
     </article>`;
   }
 
@@ -777,6 +920,7 @@ async function loadPaperTrialJournal() {
               ${p.return_pct != null ? `<span class="pt-mtm ${p.return_pct >= 0 ? "alpha-pos" : "alpha-neg"}">${p.return_pct >= 0 ? "+" : ""}${p.return_pct}% MTM</span>` : ""}
               </header>
               <p class="pt-rationale">${p.rationale || ""}</p>
+              ${plainLanguageBlock(p)}
               ${agentBlock(p.pick_note?.agents)}${newsBlock(p.pick_note?.news)}
             </div>`,
           )
@@ -1086,6 +1230,64 @@ function createAutoresearchCharts() {
   }
 }
 
+function createMomentumCharts() {
+  const retCtx = document.getElementById("muRet30Chart");
+  if (retCtx) {
+    muRet30Chart = new Chart(retCtx, {
+      type: "bar",
+      data: { labels: [], datasets: [] },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: "#d6e2ff", boxWidth: 12 } } },
+        scales: {
+          x: { ticks: { color: "#9db0e7" }, grid: { color: "rgba(255,255,255,0.06)" } },
+          y: {
+            ticks: { color: "#9db0e7", callback: (v) => `${v}%` },
+            grid: { color: "rgba(255,255,255,0.06)" },
+            title: { display: true, text: "% return", color: "#9db0e7" },
+          },
+        },
+      },
+    });
+  }
+  const agentCtx = document.getElementById("muAgentChart");
+  if (agentCtx) {
+    muAgentChart = new Chart(agentCtx, {
+      type: "bar",
+      data: { labels: [], datasets: [] },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: "#d6e2ff", boxWidth: 12 } } },
+        scales: {
+          x: { stacked: false, ticks: { color: "#9db0e7" }, grid: { color: "rgba(255,255,255,0.06)" } },
+          y: {
+            max: 100,
+            ticks: { color: "#9db0e7" },
+            grid: { color: "rgba(255,255,255,0.06)" },
+            title: { display: true, text: "Agent score", color: "#9db0e7" },
+          },
+        },
+      },
+    });
+  }
+  const themeCtx = document.getElementById("muThemeChart");
+  if (themeCtx) {
+    muThemeChart = new Chart(themeCtx, {
+      type: "bar",
+      data: { labels: [], datasets: [] },
+      options: {
+        responsive: true,
+        indexAxis: "y",
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: "#9db0e7" }, grid: { color: "rgba(255,255,255,0.06)" } },
+          y: { ticks: { color: "#9db0e7" }, grid: { color: "rgba(255,255,255,0.06)" } },
+        },
+      },
+    });
+  }
+}
+
 function init() {
   Reveal.initialize({
     hash: true,
@@ -1095,10 +1297,12 @@ function init() {
 
   createCharts();
   createAutoresearchCharts();
+  createMomentumCharts();
   renderPortfolioCards();
   updateAll(false);
   loadQuickWinsScorecard();
   loadAutoresearchLab();
+  loadMomentumUniverse();
   loadPaperTrialJournal();
 
   ["initialCapital", "monthlyContribution", "years"].forEach((id) => {
@@ -1117,6 +1321,9 @@ function init() {
       arEquityChart?.resize();
       arExcessChart?.resize();
       arDrawdownChart?.resize();
+      muRet30Chart?.resize();
+      muAgentChart?.resize();
+      muThemeChart?.resize();
     }, 280);
   });
 

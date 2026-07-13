@@ -166,7 +166,7 @@ def _load_news_context() -> dict[str, dict[str, Any]]:
                     "sentiment_score": row.get("sentiment_score"),
                     "composite_score": row.get("composite_score"),
                     "sample_headlines": [
-                        h.get("title", "") for h in (row.get("sample_headlines") or [])[:2]
+                        h.get("title", "") for h in (row.get("sample_headlines") or [])[:4]
                     ],
                 }
     return out
@@ -244,6 +244,171 @@ def _why_selected(
     )
 
 
+_COMPANY_NAMES: dict[str, str] = {
+    "ABBV": "AbbVie",
+    "AMD": "AMD",
+    "NVDA": "NVIDIA",
+    "MSFT": "Microsoft",
+    "IONQ": "IonQ",
+    "QBTS": "D-Wave Quantum",
+    "MRNA": "Moderna",
+    "PLTR": "Palantir",
+    "ENPH": "Enphase Energy",
+    "CEG": "Constellation Energy",
+}
+
+
+def _company_name(ticker: str) -> str:
+    return _COMPANY_NAMES.get(ticker.upper(), ticker)
+
+
+def _plain_language_rationale(
+    *,
+    ticker: str,
+    conviction: int,
+    rank: int,
+    tech: int,
+    mom: int,
+    risk: int,
+    ctx: dict[str, Any],
+    threshold: int,
+    max_positions: int,
+    is_pick: bool,
+) -> str:
+    name = _company_name(ticker)
+    tech_ctx, mom_ctx, risk_ctx = ctx["tech"], ctx["mom"], ctx["risk"]
+    ret10, ret30 = mom_ctx["ret10"], mom_ctx["ret30"]
+    rsi = tech_ctx["rsi14"]
+    vol = risk_ctx["vol20"]
+
+    if is_pick:
+        opener = (
+            f"We picked {name} ({ticker}) because it scored {conviction}/100 — above our "
+            f"{threshold}+ bar and ranked #{rank} this cycle (we take at most {max_positions} names)."
+        )
+    elif conviction < threshold:
+        opener = (
+            f"{name} ({ticker}) scored {conviction}/100, below our {threshold} minimum, so we did not buy it."
+        )
+    else:
+        opener = (
+            f"{name} ({ticker}) scored {conviction}/100 (above {threshold}) but ranked #{rank} — "
+            f"only the top {max_positions} slots get capital this week."
+        )
+
+    chart: list[str] = []
+    if tech_ctx["close"] > tech_ctx["ma20"]:
+        chart.append("price is above its 20-day moving average")
+    else:
+        chart.append("price is below its 20-day average (weaker near-term trend)")
+    if tech_ctx["ma20"] > tech_ctx["ma50"]:
+        chart.append("the 20-day average is still above the 50-day (classic uptrend shape)")
+    else:
+        chart.append("the 20-day has slipped below the 50-day (trend less clean)")
+    chart_line = f"On the chart, {' and '.join(chart)}."
+
+    mom_line = ""
+    if ret30 > 0.08:
+        mom_line = (
+            f"Momentum is strong: about {ret30 * 100:.0f}% over the last month "
+            f"and {ret10 * 100:+.0f}% over the last two weeks."
+        )
+    elif ret30 > 0.02:
+        mom_line = f"Recent returns are positive ({ret30 * 100:.0f}% over 30 days), which boosted the momentum score."
+    elif ret30 < -0.05:
+        mom_line = f"Recent performance is soft ({ret30 * 100:.0f}% over 30 days), which hurt the score."
+
+    rsi_line = ""
+    if rsi > 70:
+        rsi_line = "RSI is stretched (overbought) — the trend is hot, but pullbacks happen quickly at these levels."
+    elif rsi < 35:
+        rsi_line = "RSI is low (oversold), which sometimes attracts short-term bounce traders."
+
+    risk_line = ""
+    if vol > 0.45:
+        risk_line = "Volatility is very high, so we keep size small and lean on the 7% stop."
+    elif vol > 0.30:
+        risk_line = "Volatility is elevated versus calmer large caps, which trimmed the risk score."
+
+    parts = [opener, chart_line]
+    if mom_line:
+        parts.append(mom_line)
+    if rsi_line:
+        parts.append(rsi_line)
+    if risk_line:
+        parts.append(risk_line)
+    if is_pick:
+        parts.append(
+            f"Blend in one line: technical {tech}/100, momentum {mom}/100, risk {risk}/100 → conviction {conviction}."
+        )
+    return " ".join(parts)
+
+
+def _company_context_plain(
+    ticker: str,
+    news: dict[str, Any] | None,
+    ctx: dict[str, Any],
+) -> str:
+    name = _company_name(ticker)
+    ret30 = ctx["mom"]["ret30"]
+    ret10 = ctx["mom"]["ret10"]
+
+    if not news:
+        if ret30 > 0.05:
+            return (
+                f"No major headline cluster for {name} in this week's theme scan, but the stock is still up "
+                f"~{ret30 * 100:.0f}% over the last month. Performance looks driven by price momentum and "
+                f"sector flow rather than a single story we flagged — buyers may be riding the trend."
+            )
+        return (
+            f"We don't have a rich news story for {name} in the current watchlist. "
+            f"The case here is mostly technical: trend, momentum, and volatility vs other candidates."
+        )
+
+    theme = news.get("theme", "its sector")
+    headlines = [h for h in (news.get("sample_headlines") or []) if h]
+    sentiment = int(news.get("sentiment_score") or 0)
+
+    intro = (
+        f"{name} is active in our {theme} bucket "
+        f"({news.get('headline_count', 0)} headlines tracked this week)."
+    )
+
+    story: list[str] = []
+    if headlines:
+        quoted = "; ".join(f'"{h}"' for h in headlines[:3])
+        story.append(f"What's in the news lately: {quoted}.")
+
+    if sentiment >= 8:
+        story.append(
+            "Headline tone skews positive — think upgrades, sector tailwinds, or upbeat catalyst language."
+        )
+    elif sentiment >= 3:
+        story.append("News tone is mildly positive on balance.")
+    elif sentiment <= -3:
+        story.append(
+            "Some coverage is cautious or negative; price can still run if momentum traders outweigh the narrative."
+        )
+    else:
+        story.append("Headlines are mixed — price action is doing as much talking as the stories.")
+
+    if ret30 > 0.10:
+        story.append(
+            f"The stock is already up ~{ret30 * 100:.0f}% in 30 days, so 'why it's working' likely includes "
+            f"good news and trend-following already in the price — not a promise it keeps going."
+        )
+    elif ret30 > 0.03:
+        story.append(
+            f"The ~{ret30 * 100:.0f}% monthly gain suggests the market is rewarding this news flow and trend."
+        )
+    elif ret10 > 0.05:
+        story.append(
+            f"Even with a choppy month, the last two weeks are +{ret10 * 100:.0f}% — a possible near-term turn."
+        )
+
+    return intro + " " + " ".join(story)
+
+
 def build_pick_note(
     *,
     ticker: str,
@@ -273,6 +438,19 @@ def build_pick_note(
     if news:
         summary_parts.append(f"news theme {news.get('theme')}")
     summary = "; ".join(summary_parts) + f". {why}"
+    plain_language = _plain_language_rationale(
+        ticker=ticker,
+        conviction=conviction,
+        rank=rank,
+        tech=tech,
+        mom=mom,
+        risk=risk,
+        ctx=ctx,
+        threshold=threshold,
+        max_positions=max_positions,
+        is_pick=is_pick,
+    )
+    company_context = _company_context_plain(ticker, news, ctx)
 
     note: dict[str, Any] = {
         "ticker": ticker,
@@ -281,6 +459,8 @@ def build_pick_note(
         "selected": is_pick,
         "summary": summary,
         "why": why,
+        "plain_language": plain_language,
+        "company_context": company_context,
         "agents": agents,
     }
     if news:
@@ -289,50 +469,35 @@ def build_pick_note(
 
 
 def _enrich_open_positions(state: PaperTrialState, signal: dict[str, Any]) -> None:
-    """Backfill rationale on open positions from the latest score snapshot."""
+    """Refresh rationale and plain-language notes on open positions from latest scores."""
     notes_by_ticker = {n["ticker"]: n for n in signal.get("pick_notes", [])}
     scores_by_ticker = {s["ticker"]: s for s in signal.get("scores", [])}
     for pos in state.positions:
-        if pos.rationale and pos.pick_note:
-            continue
         note = notes_by_ticker.get(pos.ticker)
+        score = scores_by_ticker.get(pos.ticker)
+        source = note or score
+        if not source:
+            continue
         if note:
             pos.rationale = note["summary"]
             pos.pick_note = note
-            _append_journal(
-                state,
-                {
-                    "date": date.today().isoformat(),
-                    "event": "pick_note",
-                    "ticker": pos.ticker,
-                    "summary": pos.rationale,
-                    "pick_note": pos.pick_note,
-                },
-            )
-            continue
-        score = scores_by_ticker.get(pos.ticker)
-        if score and score.get("rationale"):
-            pos.rationale = score["rationale"]
+        elif pos.pick_note:
+            pos.pick_note["plain_language"] = score.get("plain_language")
+            pos.pick_note["company_context"] = score.get("company_context")
+        else:
+            pos.rationale = score.get("rationale", "")
             pos.pick_note = {
                 "ticker": pos.ticker,
-                "summary": score["rationale"],
+                "summary": score.get("rationale"),
                 "why": score.get("why"),
+                "plain_language": score.get("plain_language"),
+                "company_context": score.get("company_context"),
                 "agents": score.get("agents"),
                 "news": score.get("news"),
                 "conviction": score.get("conviction"),
                 "rank": score.get("rank"),
                 "selected": score.get("selected", False),
             }
-            _append_journal(
-                state,
-                {
-                    "date": date.today().isoformat(),
-                    "event": "pick_note",
-                    "ticker": pos.ticker,
-                    "summary": pos.rationale,
-                    "pick_note": pos.pick_note,
-                },
-            )
 
 
 def _append_journal(state: PaperTrialState, entry: dict[str, Any]) -> None:
@@ -353,6 +518,8 @@ def _score_row_from_pick_note(note: dict[str, Any], last_close: float, stop: flo
         "selected": note["selected"],
         "rationale": note["summary"],
         "why": note["why"],
+        "plain_language": note.get("plain_language"),
+        "company_context": note.get("company_context"),
         "agents": agents,
         "news": note.get("news"),
     }

@@ -1,6 +1,19 @@
 # alphaTrade
 
-Research + decision-support workflow for swing trading with a small recurring budget (starting at 200/month), with manual trade execution.
+**Pitch:** alphaTrade is a small-budget swing-trading research stack for a 70/20/10 DCA plan: a news-driven watchlist feeds a rule-based scorer (technical + momentum + risk) that backtests and paper-trades a 10% opportunistic sleeve against the S&P 500, with everything journaled and published to a live dashboard. It’s not “pick one hot stock” — it ranks candidates every ~5 days, takes up to 3 above a conviction threshold, holds ~20 days with a 7% stop, and optimizes **risk-adjusted alpha** (return minus drawdown penalty), not raw hype numbers.
+
+**Code to look at:**
+
+| Area | Path |
+|------|------|
+| Tunable strategy (weights, threshold, stops) | `autoresearch/strategy.py` |
+| Fixed backtest harness + benchmark | `autoresearch/evaluate.py`, `autoresearch/prepare.py` |
+| News-driven universe | `src/swing_trader_ibkr/news_watchlist.py`, `config/news_themes.json` |
+| Forward paper journal + rationale | `src/swing_trader_ibkr/paper_trial.py` |
+| One-command pipeline | `run-pipeline.sh` |
+| Live dashboard slides | `portfolio-reveal-site/app.js` |
+
+Live site: [portfolio-growth-lab.surge.sh](https://portfolio-growth-lab.surge.sh)
 
 ## One-command pipeline
 

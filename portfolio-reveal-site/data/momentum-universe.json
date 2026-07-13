@@ -1,0 +1,280 @@
+{
+  "generated_on": "2026-07-13",
+  "benchmark": "CSPX.L",
+  "benchmark_ret30": -0.0041,
+  "watchlist": [
+    "SMCI",
+    "PLTR",
+    "QBTS",
+    "IONQ",
+    "NVO",
+    "MRNA",
+    "CVX",
+    "CEG"
+  ],
+  "agent_weights": {
+    "technical": 0.4,
+    "momentum": 0.35,
+    "risk": 0.25
+  },
+  "rules": {
+    "score_threshold": 72,
+    "max_positions": 3,
+    "hold_days": 20,
+    "rebalance_days": 5
+  },
+  "universe_health": {
+    "ticker_count": 8,
+    "eligible_count": 1,
+    "avg_vol20": 0.6391,
+    "avg_ret30": -0.1062,
+    "bench_ret30": -0.0041
+  },
+  "tickers": [
+    {
+      "ticker": "MRNA",
+      "conviction": 66,
+      "rank": 2,
+      "eligible": false,
+      "selected": false,
+      "technical": 90,
+      "momentum": 75,
+      "risk": 15,
+      "ret10": -0.0039,
+      "ret30": 0.4087,
+      "rel_mom30": 0.4128,
+      "vol20": 0.9622,
+      "theme": "Healthcare & pharma",
+      "headline_count": 12,
+      "sentiment_score": 8
+    },
+    {
+      "ticker": "NVO",
+      "conviction": 75,
+      "rank": 1,
+      "eligible": true,
+      "selected": true,
+      "technical": 90,
+      "momentum": 90,
+      "risk": 30,
+      "ret10": 0.0252,
+      "ret30": 0.0828,
+      "rel_mom30": 0.087,
+      "vol20": 0.3068,
+      "theme": "Healthcare & pharma",
+      "headline_count": 12,
+      "sentiment_score": 4
+    },
+    {
+      "ticker": "CVX",
+      "conviction": 60,
+      "rank": 3,
+      "eligible": false,
+      "selected": false,
+      "technical": 55,
+      "momentum": 65,
+      "risk": 60,
+      "ret10": 0.0651,
+      "ret30": -0.0045,
+      "rel_mom30": -0.0004,
+      "vol20": 0.2962,
+      "theme": "Energy & transition",
+      "headline_count": 12,
+      "sentiment_score": 12
+    },
+    {
+      "ticker": "PLTR",
+      "conviction": 42,
+      "rank": 4,
+      "eligible": false,
+      "selected": false,
+      "technical": 55,
+      "momentum": 45,
+      "risk": 15,
+      "ret10": 0.1515,
+      "ret30": -0.0928,
+      "rel_mom30": -0.0887,
+      "vol20": 0.5893,
+      "theme": "AI & compute",
+      "headline_count": 12,
+      "sentiment_score": 10
+    },
+    {
+      "ticker": "CEG",
+      "conviction": 36,
+      "rank": 5,
+      "eligible": false,
+      "selected": false,
+      "technical": 55,
+      "momentum": 20,
+      "risk": 30,
+      "ret10": -0.0244,
+      "ret30": -0.1004,
+      "rel_mom30": -0.0963,
+      "vol20": 0.3877,
+      "theme": "Energy & transition",
+      "headline_count": 12,
+      "sentiment_score": 5
+    },
+    {
+      "ticker": "SMCI",
+      "conviction": 19,
+      "rank": 7,
+      "eligible": false,
+      "selected": false,
+      "technical": 20,
+      "momentum": 20,
+      "risk": 15,
+      "ret10": -0.097,
+      "ret30": -0.3303,
+      "rel_mom30": -0.3261,
+      "vol20": 0.9437,
+      "theme": "AI & compute",
+      "headline_count": 12,
+      "sentiment_score": 11
+    },
+    {
+      "ticker": "QBTS",
+      "conviction": 19,
+      "rank": 8,
+      "eligible": false,
+      "selected": false,
+      "technical": 20,
+      "momentum": 20,
+      "risk": 15,
+      "ret10": -0.1801,
+      "ret30": -0.3672,
+      "rel_mom30": -0.3631,
+      "vol20": 0.8724,
+      "theme": "Quantum computing",
+      "headline_count": 12,
+      "sentiment_score": 5
+    },
+    {
+      "ticker": "IONQ",
+      "conviction": 23,
+      "rank": 6,
+      "eligible": false,
+      "selected": false,
+      "technical": 30,
+      "momentum": 20,
+      "risk": 15,
+      "ret10": -0.2115,
+      "ret30": -0.4457,
+      "rel_mom30": -0.4416,
+      "vol20": 0.7549,
+      "theme": "Quantum computing",
+      "headline_count": 12,
+      "sentiment_score": 1
+    }
+  ],
+  "themes": [
+    {
+      "id": "ai",
+      "label": "AI & compute",
+      "total_headlines": 72,
+      "top_tickers": [
+        "SMCI",
+        "PLTR",
+        "AMD"
+      ],
+      "top_scores": [
+        67.0,
+        65.0,
+        52.0
+      ],
+      "headline_count": 36,
+      "avg_sentiment": 8.666666666666666
+    },
+    {
+      "id": "quantum",
+      "label": "Quantum computing",
+      "total_headlines": 57,
+      "top_tickers": [
+        "QBTS",
+        "IONQ",
+        "RGTI"
+      ],
+      "top_scores": [
+        97.0,
+        83.0,
+        42.5
+      ],
+      "headline_count": 33,
+      "avg_sentiment": 1.3333333333333333
+    },
+    {
+      "id": "healthcare",
+      "label": "Healthcare & pharma",
+      "total_headlines": 84,
+      "top_tickers": [
+        "NVO",
+        "MRNA",
+        "ABBV"
+      ],
+      "top_scores": [
+        62.0,
+        61.0,
+        52.0
+      ],
+      "headline_count": 36,
+      "avg_sentiment": 4.666666666666667
+    },
+    {
+      "id": "energy",
+      "label": "Energy & transition",
+      "total_headlines": 72,
+      "top_tickers": [
+        "CVX",
+        "CEG",
+        "XOM"
+      ],
+      "top_scores": [
+        78.0,
+        67.0,
+        66.0
+      ],
+      "headline_count": 36,
+      "avg_sentiment": 7.666666666666667
+    }
+  ],
+  "backtest": {
+    "alpha_annualized": 1.2183335357217422,
+    "sharpe": 1.384210344225583,
+    "max_drawdown": -0.3579619304996501,
+    "hit_rate": 0.47619047619047616,
+    "mom_weight": 0.35
+  },
+  "improvement_tips": [
+    {
+      "priority": "high",
+      "title": "Trim high-volatility names",
+      "body": "MRNA, PLTR, SMCI, QBTS have annualized vol >45%. They inflate backtest alpha but worsen Sharpe and drawdown. Consider swapping for steadier large caps in config/news_themes.json seeds."
+    },
+    {
+      "priority": "medium",
+      "title": "Watchlist is mostly below threshold",
+      "body": "Only 1 of 8 names clear conviction 72. Add fresher momentum candidates via news scan or new theme seeds."
+    },
+    {
+      "priority": "medium",
+      "title": "Rotate weak momentum",
+      "body": "IONQ is down ~45% over 30 days \u2014 momentum agent penalizes this. Re-run swing-ibkr news apply after updating seeds."
+    },
+    {
+      "priority": "info",
+      "title": "Improve momentum signal (strategy.py)",
+      "body": "Raise MOM_WEIGHT (currently 35%) to favor trend; use relative momentum (stock vs benchmark) in autoresearch experiments. Run swing-ibkr autoresearch run and KEEP only if risk_adjusted_alpha improves."
+    },
+    {
+      "priority": "info",
+      "title": "Universe workflow",
+      "body": "Edit config/news_themes.json \u2192 swing-ibkr news apply \u2192 swing-ibkr autoresearch prepare --refresh-data \u2192 autoresearch run \u2192 redeploy site."
+    }
+  ],
+  "momentum_explainer": {
+    "what": "Momentum scores how much the stock has risen recently (10-day and 30-day returns). Strong recent gains add points; sharp declines subtract. It is 35% of conviction.",
+    "sharpe": "Sharpe ratio measures return per unit of volatility. Higher Sharpe means smoother gains. Raw alpha can look huge on volatile watchlists while Sharpe and drawdown tell you if the ride is survivable.",
+    "universe": "The universe is your candidate pool from config/news_themes.json \u2014 not the whole market. Better seeds and keywords \u2192 better headlines \u2192 better tickers to score."
+  }
+}

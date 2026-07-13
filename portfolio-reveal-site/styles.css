@@ -343,6 +343,86 @@ body {
   color: #f5d76e;
 }
 
+.mu-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.75rem;
+  max-width: 920px;
+  margin: 0 auto 0.75rem;
+}
+
+.mu-explainer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.55rem;
+  max-width: 920px;
+  margin: 0 auto 0.75rem;
+}
+
+.mu-explainer-card {
+  text-align: left;
+  background: rgba(12, 18, 36, 0.65);
+  border: 1px solid rgba(102, 185, 255, 0.15);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+}
+
+.mu-explainer-card h5 {
+  margin: 0 0 0.3rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #b8c7f5;
+}
+
+.mu-explainer-card p {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #cfdaff;
+}
+
+.mu-ticker-table {
+  max-width: 920px;
+  margin: 0 auto 0.75rem;
+  overflow-x: auto;
+}
+
+.mu-tips {
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.mu-tip {
+  background: rgba(12, 18, 36, 0.55);
+  border-left: 3px solid rgba(102, 185, 255, 0.4);
+  padding: 0.5rem 0.65rem;
+  margin-bottom: 0.45rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.74rem;
+}
+
+.mu-tip--high {
+  border-left-color: #ff7a7a;
+}
+
+.mu-tip--medium {
+  border-left-color: #ffb347;
+}
+
+.mu-tip strong {
+  display: block;
+  color: #e8eeff;
+  margin-bottom: 0.2rem;
+}
+
+.mu-tip p {
+  margin: 0;
+  color: #9db0e7;
+  line-height: 1.45;
+}
+
 .ar-charts {
   display: grid;
   grid-template-columns: 1fr;
@@ -483,6 +563,37 @@ body {
   max-height: 42vh;
   overflow-y: auto;
   padding-right: 0.25rem;
+}
+
+.pt-plain,
+.pt-company {
+  margin: 0.5rem 0 0.35rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(49, 212, 122, 0.06);
+  border-left: 3px solid rgba(49, 212, 122, 0.45);
+}
+
+.pt-company {
+  background: rgba(102, 185, 255, 0.06);
+  border-left-color: rgba(102, 185, 255, 0.45);
+}
+
+.pt-plain h5,
+.pt-company h5 {
+  margin: 0 0 0.3rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #b8c7f5;
+}
+
+.pt-plain p,
+.pt-company p {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #e8eeff;
 }
 
 .portfolio-grid {

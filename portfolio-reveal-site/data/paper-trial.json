@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-07-03",
+  "generated_on": "2026-07-13",
   "demo": false,
   "trial": {
     "trial_id": "trial-2026-07-03",
@@ -13,48 +13,50 @@
     "cash_eur": 0.0
   },
   "performance": {
-    "sleeve_value_eur": 20.0,
-    "sleeve_return_pct": 0.0,
-    "benchmark_return_pct": 0.0,
-    "alpha_pct": 0.0,
+    "sleeve_value_eur": 19.0,
+    "sleeve_return_pct": -5.01,
+    "benchmark_return_pct": 0.61,
+    "alpha_pct": -5.62,
     "alpha_target_pct": 3.0,
     "meets_alpha_target": false
   },
   "latest_signal": {
-    "as_of": "2026-07-03",
+    "as_of": "2026-07-13",
     "picks": [
-      "ABBV"
+      "NVO"
     ],
     "pick_notes": [
       {
-        "ticker": "ABBV",
+        "ticker": "NVO",
         "rank": 1,
-        "conviction": 77,
+        "conviction": 75,
         "selected": true,
-        "summary": "ABBV: conviction 77; tech 80 / mom 90 / risk 55; news theme Healthcare & pharma. Rank #1 with conviction 77 (\u2265 72); among top 3 eligible names this cycle.",
-        "why": "Rank #1 with conviction 77 (\u2265 72); among top 3 eligible names this cycle.",
+        "summary": "NVO: conviction 75; tech 90 / mom 90 / risk 30; news theme Healthcare & pharma. Rank #1 with conviction 75 (\u2265 72); among top 3 eligible names this cycle.",
+        "why": "Rank #1 with conviction 75 (\u2265 72); among top 3 eligible names this cycle.",
+        "plain_language": "We picked NVO (NVO) because it scored 75/100 \u2014 above our 72+ bar and ranked #1 this cycle (we take at most 3 names). On the chart, price is above its 20-day moving average and the 20-day average is still above the 50-day (classic uptrend shape). Momentum is strong: about 8% over the last month and +3% over the last two weeks. Volatility is elevated versus calmer large caps, which trimmed the risk score. Blend in one line: technical 90/100, momentum 90/100, risk 30/100 \u2192 conviction 75.",
+        "company_context": "NVO is active in our Healthcare & pharma bucket (12 headlines tracked this week). What's in the news lately: \"Prediction: 1 New Reason Eli Lilly Stock Could Still Be Headed Higher\"; \"3 Dividend Stocks That Are No-Brainer Buys Heading Into the Second Half of 2026\"; \"Is Pfizer on Track to Launch Its Next Lipitor -- This Time in the Weight-Loss Market?\". News tone is mildly positive on balance. The ~8% monthly gain suggests the market is rewarding this news flow and trend.",
         "agents": {
           "technical": {
-            "score": 80,
+            "score": 90,
             "notes": [
               "Price above 20-day MA",
               "20-day MA above 50-day MA (uptrend structure)",
-              "RSI 77 \u2014 overbought (caution)"
+              "RSI 63 \u2014 neutral"
             ]
           },
           "momentum": {
             "score": 90,
             "notes": [
-              "10-day return +18.0%",
-              "30-day return +22.1%",
+              "10-day return +2.5%",
+              "30-day return +8.3%",
               "Strong 30-day momentum"
             ]
           },
           "risk": {
-            "score": 55,
+            "score": 30,
             "notes": [
-              "20-day annualized vol 37%",
-              "Drawdown from peak +0.0%",
+              "20-day annualized vol 31%",
+              "Drawdown from peak -63.1%",
               "Elevated volatility \u2014 moderate penalty"
             ]
           }
@@ -62,12 +64,13 @@
         "news": {
           "theme": "Healthcare & pharma",
           "headline_count": 12,
-          "keyword_hits": 8,
-          "sentiment_score": 10,
+          "keyword_hits": 12,
+          "sentiment_score": 4,
           "composite_score": 62.0,
           "sample_headlines": [
-            "Top Research Reports for Applied Materials, Mastercard & AbbVie",
-            "Sector Update: Healthcare Stocks Gain Late Afternoon"
+            "Prediction: 1 New Reason Eli Lilly Stock Could Still Be Headed Higher",
+            "3 Dividend Stocks That Are No-Brainer Buys Heading Into the Second Half of 2026",
+            "Is Pfizer on Track to Launch Its Next Lipitor -- This Time in the Weight-Loss Market?"
           ]
         }
       }
@@ -90,6 +93,8 @@
         "selected": true,
         "summary": "ABBV: conviction 77; tech 80 / mom 90 / risk 55; news theme Healthcare & pharma. Rank #1 with conviction 77 (\u2265 72); among top 3 eligible names this cycle.",
         "why": "Rank #1 with conviction 77 (\u2265 72); among top 3 eligible names this cycle.",
+        "plain_language": "We picked AbbVie (ABBV) because it scored 77/100 \u2014 above our 72+ bar and ranked #1 this cycle (we take at most 3 names). On the chart, price is above its 20-day moving average and the 20-day average is still above the 50-day (classic uptrend shape). Momentum is strong: about 22% over the last month and +18% over the last two weeks. RSI is stretched (overbought) \u2014 the trend is hot, but pullbacks happen quickly at these levels. Volatility is elevated versus calmer large caps, which trimmed the risk score. Blend in one line: technical 80/100, momentum 90/100, risk 55/100 \u2192 conviction 77.",
+        "company_context": "AbbVie is active in our Healthcare & pharma bucket (12 headlines tracked this week). What's in the news lately: \"Top Research Reports for Applied Materials, Mastercard & AbbVie\"; \"Sector Update: Healthcare Stocks Gain Late Afternoon\"; \"Sector Update: Healthcare Stocks Gain Thursday Afternoon\". Headline tone skews positive \u2014 think upgrades, sector tailwinds, or upbeat catalyst language. The stock is already up ~22% in 30 days, so 'why it's working' likely includes good news and trend-following already in the price \u2014 not a promise it keeps going.",
         "agents": {
           "technical": {
             "score": 80,
@@ -124,13 +129,14 @@
           "composite_score": 62.0,
           "sample_headlines": [
             "Top Research Reports for Applied Materials, Mastercard & AbbVie",
-            "Sector Update: Healthcare Stocks Gain Late Afternoon"
+            "Sector Update: Healthcare Stocks Gain Late Afternoon",
+            "Sector Update: Healthcare Stocks Gain Thursday Afternoon"
           ]
         }
       },
-      "last_price": 261.07,
-      "return_pct": 0.0,
-      "mtm_eur": 0.0
+      "last_price": 248.0,
+      "return_pct": -5.01,
+      "mtm_eur": -1.0
     }
   ],
   "closed_trades": [],
@@ -262,10 +268,13 @@
         "composite_score": 62.0,
         "sample_headlines": [
           "Top Research Reports for Applied Materials, Mastercard & AbbVie",
-          "Sector Update: Healthcare Stocks Gain Late Afternoon"
+          "Sector Update: Healthcare Stocks Gain Late Afternoon",
+          "Sector Update: Healthcare Stocks Gain Thursday Afternoon"
         ]
       },
       "why": "Rank #1 with conviction 77 (\u2265 72); among top 3 eligible names this cycle.",
+      "plain_language": "We picked AbbVie (ABBV) because it scored 77/100 \u2014 above our 72+ bar and ranked #1 this cycle (we take at most 3 names). On the chart, price is above its 20-day moving average and the 20-day average is still above the 50-day (classic uptrend shape). Momentum is strong: about 22% over the last month and +18% over the last two weeks. RSI is stretched (overbought) \u2014 the trend is hot, but pullbacks happen quickly at these levels. Volatility is elevated versus calmer large caps, which trimmed the risk score. Blend in one line: technical 80/100, momentum 90/100, risk 55/100 \u2192 conviction 77.",
+      "company_context": "AbbVie is active in our Healthcare & pharma bucket (12 headlines tracked this week). What's in the news lately: \"Top Research Reports for Applied Materials, Mastercard & AbbVie\"; \"Sector Update: Healthcare Stocks Gain Late Afternoon\"; \"Sector Update: Healthcare Stocks Gain Thursday Afternoon\". Headline tone skews positive \u2014 think upgrades, sector tailwinds, or upbeat catalyst language. The stock is already up ~22% in 30 days, so 'why it's working' likely includes good news and trend-following already in the price \u2014 not a promise it keeps going.",
       "notional_eur": 20.0,
       "entry_price": 261.07,
       "stop_price": 242.7951,

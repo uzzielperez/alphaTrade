@@ -22,6 +22,7 @@
           <span class="chip">Mixed stocks</span>
           <span class="chip">Quick wins</span>
           <span class="chip">Autoresearch lab</span>
+          <span class="chip">Momentum &amp; universe</span>
           <span class="chip">Paper trial</span>
           <span class="chip">Cushioned quick wins</span>
         </div>
@@ -197,6 +198,38 @@
         <p class="footnote">
           Primary metric: <code>risk_adjusted_alpha</code> = alpha − 0.35×|max drawdown|. Higher is better.
           Simplified Yahoo backtest — for comparing rule changes, not a live P&amp;L forecast.
+        </p>
+      </section>
+
+      <section id="momentumUniverseSlide" class="scroll-slide">
+        <h2>Momentum &amp; Universe</h2>
+        <p class="compare-intro">
+          How <strong>momentum</strong> drives picks (35% of conviction) and how to
+          <strong>improve the watchlist universe</strong>. Regenerate:
+          <code>swing-ibkr-gen-momentum-universe</code>.
+        </p>
+        <p id="muMeta" class="quick-wins-meta"></p>
+        <div class="mu-explainer" id="muExplainer"></div>
+        <div class="ar-metrics" id="muHealth"></div>
+        <div class="mu-charts">
+          <div class="ar-chart-block">
+            <h4>30-day momentum by ticker (vs benchmark)</h4>
+            <canvas id="muRet30Chart" height="220"></canvas>
+          </div>
+          <div class="ar-chart-block">
+            <h4>Agent scores (technical / momentum / risk)</h4>
+            <canvas id="muAgentChart" height="220"></canvas>
+          </div>
+          <div class="ar-chart-block">
+            <h4>News themes — headline depth</h4>
+            <canvas id="muThemeChart" height="180"></canvas>
+          </div>
+        </div>
+        <div id="muTickerTable" class="mu-ticker-table"></div>
+        <div id="muTips" class="mu-tips"></div>
+        <p class="footnote">
+          Momentum buys recent strength; Sharpe penalizes bumpy paths. Tune weights in
+          <code>autoresearch/strategy.py</code>; tune candidates in <code>config/news_themes.json</code>.
         </p>
       </section>
 
